@@ -132,7 +132,7 @@ def store_header(current_href: str, brand_href: str = "index.html") -> str:
     return (
         '    <header class="sf-header">\n'
         '        <div class="sf-header-inner">\n'
-        f'            <a class="sf-brand" href="{brand_href}">Área 51 — Loja</a>\n'
+        f'            <a class="sf-brand" href="{brand_href}">Caracol Lab</a>\n'
         '            <nav class="sf-nav" aria-label="Principal">\n'
         '                <ul>\n'
         + "\n".join(nav_lines)
@@ -162,7 +162,7 @@ def wiki_header(current_href: str) -> str:
     return (
         '    <header class="sf-header">\n'
         '        <div class="sf-header-inner">\n'
-        '            <a class="sf-brand" href="../index.html">Área 51 — Loja</a>\n'
+        '            <a class="sf-brand" href="../index.html">Caracol Lab</a>\n'
         '            <nav class="sf-nav" aria-label="Principal">\n'
         '                <ul>\n'
         + "\n".join(nav_lines)
@@ -188,7 +188,7 @@ def store_footer(current_href: str) -> str:
         '    <footer class="sf-footer">\n'
         '        <div class="sf-footer-inner">\n'
         '            <h2 class="sf-visually-hidden">Rodapé institucional</h2>\n'
-        '            <p class="sf-footer-brand">Área 51</p>\n'
+        '            <p class="sf-footer-brand">Caracol Lab</p>\n'
         '            <p class="sf-footer-implementer">Cara Core Informática — implementadora técnica do Suporte Área 51</p>\n'
         f'            <p class="sf-footer-tagline">{TAGLINE}</p>\n'
         '            <nav class="sf-footer-links" aria-label="Mapa do site">\n'
@@ -215,7 +215,7 @@ def wiki_footer(current_href: str) -> str:
         '    <footer class="sf-footer">\n'
         '        <div class="sf-footer-inner">\n'
         '            <h2 class="sf-visually-hidden">Rodapé institucional</h2>\n'
-        '            <p class="sf-footer-brand">Área 51</p>\n'
+        '            <p class="sf-footer-brand">Caracol Lab</p>\n'
         '            <p class="sf-footer-implementer">Cara Core Informática — implementadora técnica do Suporte Área 51</p>\n'
         f'            <p class="sf-footer-tagline">{TAGLINE}</p>\n'
         '            <nav class="sf-footer-links" aria-label="Mapa do site">\n'

@@ -67,10 +67,12 @@
     50% { transform: translate3d(0, -9px, 0) rotate(1.5deg); }
 }
 
-/* Sem hover, o personagem fica um pouco mais presente para o toque achar. */
+/* Sem hover, o personagem fica um pouco mais presente para o toque achar
+   e a flutuacao fica pausada para nao gastar animacao em tela de toque. */
 @media (hover: none) {
     .gasparzinho-invite-float {
         opacity: 0.86;
+        animation-play-state: paused;
     }
 }
 
