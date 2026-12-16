@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent / "docs"
 
 TAGLINE = (
-    "Identidade e acesso institucional — produto licenciado e serviços Cara Core."
+    "Quatro ferramentas da casa com acesso 100% gratuito para educação."
 )
 
 # Catálogo numerado da vitrine (01–10) + apresentação técnica (11)
@@ -56,12 +56,6 @@ STORE_CURRENT = {
 
 WIKI_CURRENT = {
     "index.html": "index.html",
-    "projeto-area51.html": "index.html",
-    "fluxo-oidc-referencia.html": "index.html",
-    "o-que-e-area51.html": "index.html",
-    "o-que-recebe-entrega.html": "index.html",
-    "componentes-entrega.html": "index.html",
-    "fronteiras-seguranca.html": "index.html",
 }
 
 HEADER_PATTERN = re.compile(
@@ -112,17 +106,6 @@ def wiki_mobile_items():
     return core + extra + [contato]
 
 
-def wiki_footer_hrefs():
-    prefix = "../"
-    items = []
-    for num, href, label in FOOTER_PAGES:
-        if href == "wiki/index.html":
-            items.append((num, "index.html", label))
-        else:
-            items.append((num, prefix + href, label))
-    return items
-
-
 def store_header(current_href: str, brand_href: str = "index.html") -> str:
     nav_lines = [
         link(h, l, current_href, "                    ", wrap_li=True)
@@ -132,7 +115,7 @@ def store_header(current_href: str, brand_href: str = "index.html") -> str:
     return (
         '    <header class="sf-header">\n'
         '        <div class="sf-header-inner">\n'
-        f'            <a class="sf-brand" href="{brand_href}">Caracol Lab</a>\n'
+        f'            <a class="sf-brand" href="{brand_href}"><img src="assets/img/caracol-lab-logo.svg" width="22" height="22" alt="" style="vertical-align: middle; margin-right: 8px;">Caracol Lab</a>\n'
         '            <nav class="sf-nav" aria-label="Principal">\n'
         '                <ul>\n'
         + "\n".join(nav_lines)
@@ -162,7 +145,7 @@ def wiki_header(current_href: str) -> str:
     return (
         '    <header class="sf-header">\n'
         '        <div class="sf-header-inner">\n'
-        '            <a class="sf-brand" href="../index.html">Caracol Lab</a>\n'
+        '            <a class="sf-brand" href="../index.html"><img src="../assets/img/caracol-lab-logo.svg" width="22" height="22" alt="" style="vertical-align: middle; margin-right: 8px;">Caracol Lab</a>\n'
         '            <nav class="sf-nav" aria-label="Principal">\n'
         '                <ul>\n'
         + "\n".join(nav_lines)
@@ -187,17 +170,17 @@ def store_footer(current_href: str) -> str:
     return (
         '    <footer class="sf-footer">\n'
         '        <div class="sf-footer-inner">\n'
-        '            <h2 class="sf-visually-hidden">Rodapé institucional</h2>\n'
-        '            <p class="sf-footer-brand">Caracol Lab</p>\n'
-        '            <p class="sf-footer-implementer">Cara Core Informática — implementadora técnica do Suporte Área 51</p>\n'
+        '            <h2 class="sf-visually-hidden">Rodapé da escola</h2>\n'
+        '            <p class="sf-footer-brand">Caracol Lab Escola e Aprendizado</p>\n'
+        '            <p class="sf-footer-implementer">Cara Core Informática — escola e aprendizado em tecnologia</p>\n'
         f'            <p class="sf-footer-tagline">{TAGLINE}</p>\n'
         '            <nav class="sf-footer-links" aria-label="Mapa do site">\n'
         + "\n".join(links)
         + "\n            </nav>\n"
         '            <div class="sf-footer-leg">\n'
-        '                <p>&copy; 2026 Cara Core Informática · Área 51 — implementação técnica de serviço</p>\n'
-        '                <p>Produto de titularidade do Governo Federal</p>\n'
-        '                <p class="sf-footer-contact">Contato institucional: '
+        '                <p>&copy; 2026 Cara Core Informática · Caracol Lab Escola e Aprendizado</p>\n'
+        '                <p class="sf-footer-tagline">Espaço discreto de monetização: anúncios de Google AdSense / AdMob quando a vitrine está online; o conteúdo educacional tem fallback local e continua acessível offline.</p>\n'
+        '                <p class="sf-footer-contact">Contato: '
         '<a href="mailto:suporte@caracore.com.br">suporte@caracore.com.br</a> · '
         '<a href="canal-feedback.html">Canal de feedback</a></p>\n'
         "            </div>\n"
@@ -206,28 +189,13 @@ def store_footer(current_href: str) -> str:
     )
 
 
-def wiki_footer(current_href: str) -> str:
-    links = [
-        footer_link(num, href, label, current_href, "                ")
-        for num, href, label in wiki_footer_hrefs()
-    ]
+def wiki_footer() -> str:
     return (
         '    <footer class="sf-footer">\n'
         '        <div class="sf-footer-inner">\n'
-        '            <h2 class="sf-visually-hidden">Rodapé institucional</h2>\n'
-        '            <p class="sf-footer-brand">Caracol Lab</p>\n'
-        '            <p class="sf-footer-implementer">Cara Core Informática — implementadora técnica do Suporte Área 51</p>\n'
-        f'            <p class="sf-footer-tagline">{TAGLINE}</p>\n'
-        '            <nav class="sf-footer-links" aria-label="Mapa do site">\n'
-        + "\n".join(links)
-        + "\n            </nav>\n"
-        '            <div class="sf-footer-leg">\n'
-        '                <p>&copy; 2026 Cara Core Informática · Área 51 — implementação técnica de serviço</p>\n'
-        '                <p>Produto de titularidade do Governo Federal</p>\n'
-        '                <p class="sf-footer-contact">Contato institucional: '
-        '<a href="mailto:suporte@caracore.com.br">suporte@caracore.com.br</a> · '
-        '<a href="../canal-feedback.html">Canal de feedback</a></p>\n'
-        "            </div>\n"
+        '            <p class="sf-footer-brand">Caracol Lab Escola e Aprendizado</p>\n'
+        '            <p class="sf-footer-implementer">Cara Core Informática — escola e aprendizado em tecnologia</p>\n'
+        '            <p class="sf-footer-tagline"><a class="sf-text-link" href="../index.html">Voltar à vitrine da escola</a></p>\n'
         "        </div>\n"
         "    </footer>"
     )
@@ -270,7 +238,7 @@ def sync_footers() -> None:
         if path.name not in WIKI_CURRENT:
             continue
         text = path.read_text(encoding="utf-8")
-        new_footer = wiki_footer(WIKI_CURRENT[path.name])
+        new_footer = wiki_footer()
         new_text, n = FOOTER_PATTERN.subn(new_footer, text, count=1)
         if n:
             path.write_text(new_text, encoding="utf-8")
