@@ -19,7 +19,7 @@ A vitrine **não** distribui pacote por download público avulso — explica a e
 
 | Ferramenta | Wiki da escola | Loja dedicada |
 |------------|----------------|---------------|
-| Minerador 4.0 | [wiki/projeto-minerador.html](docs/wiki/projeto-minerador.html) · [wiki canônico](https://wiki.caracore.com.br/projeto-minerador.html) | [ete.caracore.com.br](https://ete.caracore.com.br/) |
+| Minerador 4.0 | [wiki/projeto-minerador.html](docs/wiki/projeto-minerador.html) | [ete.caracore.com.br](https://ete.caracore.com.br/) |
 | BioReator 4.0 / Reactur 4.0 | [wiki/projeto-bioreator.html](docs/wiki/projeto-bioreator.html) · [apresentação técnica](docs/wiki/bioreator-tecnico.html) | [ru.caracore.com.br](https://ru.caracore.com.br/) |
 | Reino OIDC | [wiki/projeto-reino.html](docs/wiki/projeto-reino.html) | [oidc.caracore.com.br](https://oidc.caracore.com.br/) |
 | Circuito Ferradura | [wiki/projeto-python.html](docs/wiki/projeto-python.html) · [roteiro pedagógico](docs/wiki/circuito/roteiro-pedagogico.html) | [circuito.caracore.com.br](https://circuito.caracore.com.br/) |
