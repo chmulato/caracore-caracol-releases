@@ -9,10 +9,10 @@
     // Elementos (serão inicializados quando o DOM estiver pronto)
     let themeToggleBtn = null;
     const htmlElement = document.documentElement;
-    
+
     // Chave para localStorage
     const THEME_KEY = 'wiki-theme';
-    
+
     // Ícones
     const sunIcon = '<i class="bi bi-sun-fill"></i>';
     const moonIcon = '<i class="bi bi-moon-stars-fill"></i>';
@@ -22,16 +22,16 @@
      */
     function getSavedTheme() {
         const savedTheme = localStorage.getItem(THEME_KEY);
-        
+
         if (savedTheme) {
             return savedTheme;
         }
-        
+
         // Detecta preferência do sistema operacional
         if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
             return 'dark';
         }
-        
+
         return 'light';
     }
 
@@ -54,9 +54,9 @@
                 themeToggleBtn.setAttribute('title', 'Tema escuro');
             }
         }
-        
+
         localStorage.setItem(THEME_KEY, theme);
-        
+
         // Dispara evento customizado para outras partes da aplicação
         window.dispatchEvent(new CustomEvent('themechange', { detail: { theme } }));
     }
@@ -68,7 +68,7 @@
         const currentTheme = htmlElement.getAttribute('data-theme');
         const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
         setTheme(newTheme);
-        
+
         // Efeito de transição suave
         document.body.style.transition = 'background-color 0.3s ease, color 0.3s ease';
         setTimeout(() => {
@@ -82,17 +82,17 @@
     function initTheme() {
         // Inicializa o botão apenas quando o DOM estiver pronto
         themeToggleBtn = document.getElementById('theme-toggle');
-        
+
         const savedTheme = getSavedTheme();
         setTheme(savedTheme);
-        
+
         // Adiciona listener ao botão
         if (themeToggleBtn) {
             themeToggleBtn.addEventListener('click', toggleTheme);
         } else {
             console.warn('WikiTheme: Botão theme-toggle não encontrado no DOM');
         }
-        
+
         // Detecta mudanças na preferência do sistema (opcional)
         if (window.matchMedia) {
             window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
