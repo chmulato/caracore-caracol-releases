@@ -36,7 +36,7 @@ docs/wiki/projeto-minerador.html · projeto-bioreator.html · projeto-reino.html
 docs/wiki/bioreator-tecnico.html — apresentação técnica do BioReator 4.0 / Reactur 4.0.
 docs/wiki/circuito/ — roteiro-pedagogico.html, faq.html, entregas.html.
 
-Convite do Gasparzinho (preservado): docs/assets/css/gasparzinho.css, docs/assets/js/gasparzinho-passeio.js, docs/assets/img/gasparzinho-fantasma.png; marcação em docs/index.html e docs/wiki/index.html.
+Convite do Gasparzinho: docs/assets/css/gasparzinho.css, docs/assets/js/gasparzinho-widget.js (visibilidade da margem e balão de convite), docs/assets/img/gasparzinho-fantasma-branco.svg (fantasma branco semitransparente com contorno preto); o service worker mínimo docs/sw.js pré-cacheia os três ativos para offline; marcação em docs/index.html e docs/wiki/index.html. O PNG verde original gasparzinho-fantasma.png segue no acervo, sem uso na vitrine.
 
 Assets do wiki: docs/wiki/assets/css/wiki.css (acento --caracol-accent), wiki-institutional.css, wiki-diagrams.css; docs/wiki/assets/js/wiki-mermaid.js.
 

@@ -3,9 +3,10 @@
    sem importar os 75 KB dela: faixa de z-index abaixo do .sf-header (120)
    e do .sf-modal (300), corte de breakpoints do Caracol (1024) em vez do
    1279.98 da matriz e sem cartão-convite — abaixo de 1024 o fantasma
-   simplesmente não aparece. O JS que passeia o personagem (.gasparzinho-passeio.js)
-   esconde o convite quando a coluna de conteúdo ocupa a margem direita,
-   para nunca cobrir leitura. */
+   simplesmente não aparece. A flutuação vertical (3.5 s, só translateY para
+   ficar na GPU) vive aqui; o JS (.gasparzinho-widget.js) só esconde o convite
+   quando a coluna de conteúdo ocupa a margem direita e libera o balão de
+   diálogo quando sobra espaço ao lado do personagem, para nunca cobrir leitura. */
 
 .gasparzinho-invite {
     position: fixed;
@@ -35,23 +36,18 @@
     border-radius: 1rem;
 }
 
-.gasparzinho-invite-travel {
-    display: block;
-    will-change: transform;
-}
-
 .gasparzinho-invite-float {
     display: block;
     width: 100%;
-    opacity: 0.72;
-    animation: gasparzinho-flutua 7s ease-in-out infinite;
+    opacity: 0.8;
+    animation: gasparzinho-flutua 3.5s ease-in-out infinite;
     will-change: transform;
     transition: opacity 160ms ease;
 }
 
 .gasparzinho-invite:hover .gasparzinho-invite-float,
 .gasparzinho-invite:focus-visible .gasparzinho-invite-float {
-    opacity: 1;
+    opacity: 0.85;
     animation-play-state: paused;
 }
 
@@ -63,22 +59,76 @@
 }
 
 @keyframes gasparzinho-flutua {
-    0%, 100% { transform: translate3d(0, 0, 0) rotate(-1.5deg); }
-    50% { transform: translate3d(0, -9px, 0) rotate(1.5deg); }
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -8px, 0); }
+}
+
+/* Balão de convite: nasce invisível para o JS poder medir a largura antes de
+   decidir se há margem livre ao lado do fantasma; aparece só com a classe
+   has-bubble-room, com a seta apontando para o personagem. */
+.gasparzinho-invite-bubble {
+    position: absolute;
+    right: calc(100% + 10px);
+    bottom: 6px;
+    display: block;
+    visibility: hidden;
+    opacity: 0;
+    width: max-content;
+    max-width: 220px;
+    padding: 8px 11px;
+    border: 1px solid var(--sf-border, #30363d);
+    border-radius: 10px;
+    background: var(--sf-elevated, #21262d);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    color: var(--sf-text, #e6edf3);
+    font-size: 0.78rem;
+    line-height: 1.45;
+    text-align: left;
+    transition: opacity 160ms ease;
+}
+
+.gasparzinho-invite-bubble::after {
+    content: "";
+    position: absolute;
+    right: -6px;
+    bottom: 14px;
+    width: 10px;
+    height: 10px;
+    background: var(--sf-elevated, #21262d);
+    border-right: 1px solid var(--sf-border, #30363d);
+    border-top: 1px solid var(--sf-border, #30363d);
+    transform: rotate(45deg);
+}
+
+.gasparzinho-invite-bubble strong {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.gasparzinho-invite-bubble span {
+    display: block;
+    color: var(--sf-muted, #8b949e);
+}
+
+.gasparzinho-invite.has-bubble-room .gasparzinho-invite-bubble {
+    visibility: visible;
+    opacity: 1;
 }
 
 /* Sem hover, o personagem fica um pouco mais presente para o toque achar
    e a flutuacao fica pausada para nao gastar animacao em tela de toque. */
 @media (hover: none) {
     .gasparzinho-invite-float {
-        opacity: 0.86;
+        opacity: 0.85;
         animation-play-state: paused;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .gasparzinho-invite,
-    .gasparzinho-invite-float {
+    .gasparzinho-invite-float,
+    .gasparzinho-invite-bubble {
         animation: none;
         transition: none;
     }
