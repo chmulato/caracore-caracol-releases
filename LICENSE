@@ -1,20 +1,21 @@
-IMPLEMENTATION LICENSE NOTICE - AREA 51 RELEASES
+IMPLEMENTATION LICENSE NOTICE - CARACOL LAB RELEASES
 
-Repository: caracore-area51-releases
-Maintainer: Cara Core Informatica (CNPJ 23.969.028/0001-37)
+Repository: caracore-caracol-releases
+Maintainer: Caracol Lab Escola e Aprendizado (Cara Core Informatica, CNPJ 23.969.028/0001-37)
 
 THIS REPOSITORY IS NOT OPEN SOURCE.
 
 LEGAL OWNERSHIP STATEMENT:
-- The Area 51 product is owned by the Federal Government.
-- Cara Core Informatica is limited to technical implementation and support
-  services.
+- Caracol Lab Escola e Aprendizado is an educational brand of Cara Core
+  Informatica, which holds the rights to the materials published here.
+- Source code is private; access to the storefront and documentation is
+  100% free for personal and educational use.
 
 SCOPE OF THIS REPOSITORY:
-- This repository publishes storefront/delivery artifacts and operational
-  documentation used in implementation service flows.
-- No statement in this repository transfers ownership of the Area 51 product
-  to Cara Core or to third parties.
+- This repository publishes the public storefront and documentation of the
+  Caracol Lab school and its tools.
+- No statement in this repository transfers ownership of the Caracol Lab
+  materials to third parties.
 
 USE RESTRICTIONS:
 - Redistribution, resale, sublicensing, public mirroring, reverse engineering,
@@ -22,6 +23,6 @@ USE RESTRICTIONS:
   competent rights holder and/or formal contract.
 - Removal or modification of legal notices is prohibited.
 
-For implementation service requests:
+For licensing, educational use and contact:
 suporte@caracore.com.br
-https://area51.caracore.com.br
+https://caracol.caracore.com.br
