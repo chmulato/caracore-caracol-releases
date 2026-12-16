@@ -17,7 +17,7 @@
   --hub-color: #3498db;
   --seed-color: #27ae60;
   --reino-color: #8b6ed3;
-  --area51-color: #e74c3c;
+  --caracol-accent: #e74c3c;
   --python-color: #3498db;
   --pdv-color: #667eea;
   --ink-color: #0066ff;
@@ -76,7 +76,7 @@
   --hub-color: #5dade2;
   --seed-color: #52c77a;
   --reino-color: #a389d4;
-  --area51-color: #ec7063;
+  --caracol-accent: #ec7063;
   --python-color: #5dade2;
   --ink-color: #3399ff;
 }
@@ -292,7 +292,7 @@ html:not([data-theme="dark"]) .fed-header > * {
   background: linear-gradient(135deg, #8f6ed5 0%, #d084c9 100%);
 }
 
-.project-header.area51 {
+.project-header.caracol {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
 }
 
@@ -717,8 +717,8 @@ html {
   background: linear-gradient(135deg, var(--reino-color) 0%, #764ba2 100%);
 }
 
-.project-header.area51 {
-  background: linear-gradient(135deg, var(--area51-color) 0%, #c0392b 100%);
+.project-header.caracol {
+  background: linear-gradient(135deg, var(--caracol-accent) 0%, #c0392b 100%);
 }
 
 .project-header.python {
@@ -736,7 +736,7 @@ html {
 .badge-interactive { background-color: #9b59b6; }
 .badge-oauth { background-color: #e67e22; }
 .badge-oidc { background-color: #3498db; }
-.badge-enterprise { background-color: var(--area51-color); }
+.badge-enterprise { background-color: var(--caracol-accent); }
 .badge-security { background-color: #34495e; }
 .badge-saml { background-color: #e74c3c; }
 .badge-ldap { background-color: #27ae60; }

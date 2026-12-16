@@ -1,5 +1,5 @@
 /**
- * Inicialização Mermaid para páginas do wiki Área 51.
+ * Inicialização Mermaid para páginas do wiki da escola.
  */
 document.addEventListener("DOMContentLoaded", function () {
     if (typeof mermaid === "undefined") return;
