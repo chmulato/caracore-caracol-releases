@@ -1,0 +1,1607 @@
+/**
+ * Wiki institucional — Cara Core
+ * Camada sobre wiki.css: aparência sóbria, próxima de wikis de referência
+ * (fundo neutro, topo plano, hierarquia tipográfica, pouca cor decorativa).
+ */
+
+/* -------------------------------------------------------------------------
+   Tokens (alinha à identidade cc-i-* e leitura prolongada)
+   ------------------------------------------------------------------------- */
+:root {
+  --wiki-inst-surface: #ffffff;
+  --wiki-inst-canvas: #f6f8fa;
+  --wiki-inst-border: #c8ccd1;
+  --wiki-inst-border-strong: #a2a9b1;
+  --wiki-inst-text: #203246;
+  --wiki-inst-muted: #5d6f82;
+  --wiki-inst-accent: #0a6b85;
+  --wiki-inst-accent-soft: #eaf3f6;
+  --wiki-inst-link: #0a6b85;
+  --wiki-inst-link-hover: #064a5c;
+  --wiki-inst-header-bg: #f8f9fa;
+  --wiki-inst-nav-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
+
+  --track-cliente: #0f7a5a;
+  --track-cliente-soft: #e8f6f1;
+  --track-estagiario: #3b5bdb;
+  --track-estagiario-soft: #eef1fb;
+  --track-socio: #334155;
+  --track-socio-soft: #f1f5f9;
+  --product-pdv: #0a6b85;
+  --product-pdv-soft: #eaf3f6;
+  --product-cso: #0f7a5a;
+  --product-cso-soft: #e8f6f1;
+  --product-hub: #b45309;
+  --product-hub-soft: #f8efe4;
+  --product-ink: #7a2e5d;
+  --product-ink-soft: #f6ecf2;
+  --product-seguranca: #5b6570;
+  --product-seguranca-soft: #eef0f2;
+}
+
+[data-theme="dark"] {
+  --wiki-inst-surface: #161b22;
+  --wiki-inst-canvas: #0d1117;
+  --wiki-inst-border: #30363d;
+  --wiki-inst-border-strong: #484f58;
+  --wiki-inst-text: #e6edf3;
+  --wiki-inst-muted: #c9d1d9;
+  --wiki-inst-accent: #58a6b8;
+  --wiki-inst-accent-soft: #21262d;
+  --wiki-inst-link: #58a6b8;
+  --wiki-inst-link-hover: #79c0d0;
+  --wiki-inst-header-bg: #161b22;
+  --wiki-inst-nav-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  --track-cliente: #3d9b7a;
+  --track-cliente-soft: #15241e;
+  --track-estagiario: #6d8cff;
+  --track-estagiario-soft: #1a2033;
+  --track-socio: #8b9cb3;
+  --track-socio-soft: #1c222b;
+  --product-pdv: #58a6b8;
+  --product-pdv-soft: #152026;
+  --product-cso: #3d9b7a;
+  --product-cso-soft: #15241e;
+  --product-hub: #d4a017;
+  --product-hub-soft: #2a2414;
+  --product-ink: #c98cb0;
+  --product-ink-soft: #2a1723;
+  --product-seguranca: #8b949e;
+  --product-seguranca-soft: #1c222b;
+}
+
+/* -------------------------------------------------------------------------
+   Base: sem gradiente de fundo
+   ------------------------------------------------------------------------- */
+body {
+  background: var(--wiki-inst-canvas) !important;
+  color: var(--wiki-inst-text);
+}
+
+/* -------------------------------------------------------------------------
+   Barra superior: estilo “site de documentação”, não banner colorido
+   ------------------------------------------------------------------------- */
+nav.wiki-nav.navbar-dark {
+  background: var(--wiki-inst-header-bg) !important;
+  background-image: none !important;
+  box-shadow: var(--wiki-inst-nav-shadow);
+  border-bottom: 1px solid var(--wiki-inst-border);
+}
+
+nav.wiki-nav.navbar-dark::after {
+  display: none !important;
+}
+
+nav.wiki-nav .navbar-brand,
+nav.wiki-nav .nav-link {
+  color: var(--wiki-inst-text) !important;
+}
+
+nav.wiki-nav .nav-link:hover,
+nav.wiki-nav .nav-link:focus {
+  color: var(--wiki-inst-accent) !important;
+}
+
+nav.wiki-nav .navbar-brand {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* Ícone do menu: traço escuro no tema claro, claro no tema escuro */
+nav.wiki-nav.navbar-dark .navbar-toggler {
+  border-color: var(--wiki-inst-border);
+}
+nav.wiki-nav.navbar-dark .navbar-toggler-icon {
+  filter: none;
+  --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%2815, 23, 42, 0.8%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+html[data-theme="dark"] nav.wiki-nav.navbar-dark .navbar-toggler-icon {
+  --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.85%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* Botão tema: discreto, sem animação exagerada */
+.theme-toggle-btn {
+  background: var(--wiki-inst-surface) !important;
+  border: 1px solid var(--wiki-inst-border) !important;
+  color: var(--wiki-inst-text) !important;
+  border-radius: 8px !important;
+  transform: none !important;
+}
+.theme-toggle-btn:hover {
+  background: var(--wiki-inst-accent-soft) !important;
+  border-color: var(--wiki-inst-border-strong) !important;
+  transform: none !important;
+}
+.theme-toggle-btn:focus {
+  outline: 2px solid var(--wiki-inst-accent);
+  outline-offset: 2px;
+}
+
+/* -------------------------------------------------------------------------
+   Breadcrumb
+   ------------------------------------------------------------------------- */
+.wiki-breadcrumb {
+  background: transparent !important;
+  border-bottom: 1px solid var(--wiki-inst-border);
+  border-radius: 0 !important;
+  padding: 10px 0 !important;
+  margin-bottom: 16px !important;
+}
+
+[data-theme="dark"] .wiki-breadcrumb {
+  border: none !important;
+  border-bottom: 1px solid var(--wiki-inst-border) !important;
+}
+
+/* -------------------------------------------------------------------------
+   Sub-navegação de produto (microsites com contexto próprio)
+   ------------------------------------------------------------------------- */
+.wiki-product-nav {
+  background: var(--wiki-inst-surface);
+  border-bottom: 1px solid var(--wiki-inst-border);
+}
+
+.wiki-product-nav nav {
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  padding: 4px 0;
+  scrollbar-width: thin;
+}
+
+.wiki-product-nav a {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--wiki-inst-link) !important;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.wiki-product-nav a:hover,
+.wiki-product-nav a:focus-visible {
+  background: var(--wiki-inst-accent-soft);
+  color: var(--wiki-inst-link-hover) !important;
+}
+
+.wiki-product-nav a[aria-current="page"] {
+  background: var(--wiki-inst-header-bg);
+  color: var(--wiki-inst-text) !important;
+}
+
+@media (pointer: coarse) {
+  .wiki-product-nav a {
+    min-height: 44px;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Caixa de conteúdo principal
+   ------------------------------------------------------------------------- */
+.wiki-content {
+  box-shadow: none !important;
+  border: 1px solid var(--wiki-inst-border);
+  border-radius: 4px;
+  background: var(--wiki-inst-surface) !important;
+}
+
+/* Cabeçalho de página (home e internas): sem gradiente */
+.wiki-header {
+  background: var(--wiki-inst-header-bg) !important;
+  background-image: none !important;
+  color: var(--wiki-inst-text) !important;
+  border-bottom: 1px solid var(--wiki-inst-border);
+  border-radius: 0 !important;
+  margin: -30px -30px 24px -30px !important;
+  padding: 20px 24px !important;
+}
+
+@media (max-width: 640px) {
+  .wiki-header {
+    margin: 0 0 16px 0 !important;
+    padding: 16px !important;
+  }
+  .wiki-container {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+  .wiki-content code {
+    overflow-wrap: anywhere;
+  }
+}
+
+.wiki-header h1 {
+  color: var(--wiki-inst-text) !important;
+  font-size: 1.65rem;
+  font-weight: 600;
+}
+
+.wiki-header::after {
+  display: none !important;
+}
+
+.wiki-home-subtitle {
+  color: var(--wiki-inst-muted) !important;
+}
+
+.wiki-header p {
+  opacity: 1 !important;
+  color: var(--wiki-inst-text);
+}
+
+.wiki-lede {
+  color: var(--wiki-inst-muted) !important;
+  font-size: 0.925rem;
+  line-height: 1.55;
+}
+
+.wiki-lede strong {
+  color: var(--wiki-inst-text);
+  font-weight: 650;
+}
+
+/* Atalhos da home: botões neutros (não semáforo) */
+.wiki-quick-actions .btn {
+  border-radius: 4px !important;
+  font-weight: 500;
+  background: var(--wiki-inst-surface) !important;
+  border: 1px solid var(--wiki-inst-border) !important;
+  color: var(--wiki-inst-text) !important;
+}
+.wiki-quick-actions .btn:hover {
+  background: var(--wiki-inst-accent-soft) !important;
+  border-color: var(--wiki-inst-accent) !important;
+  color: var(--wiki-inst-accent) !important;
+}
+.wiki-quick-actions .btn-success,
+.wiki-quick-actions .btn-primary,
+.wiki-quick-actions .btn-dark {
+  background: var(--wiki-inst-surface) !important;
+  border-color: var(--wiki-inst-border) !important;
+  color: var(--wiki-inst-text) !important;
+}
+
+/* -------------------------------------------------------------------------
+   Sidebar
+   ------------------------------------------------------------------------- */
+.wiki-sidebar {
+  box-shadow: none !important;
+  border: 1px solid var(--wiki-inst-border);
+  border-radius: 4px;
+  background: var(--wiki-inst-surface) !important;
+}
+
+.wiki-sidebar h4 {
+  color: var(--wiki-inst-text) !important;
+  border-bottom: 1px solid var(--wiki-inst-border) !important;
+  padding-bottom: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.wiki-menu a {
+  color: var(--wiki-inst-link) !important;
+  border-radius: 2px;
+}
+.wiki-menu a:hover,
+.wiki-menu a.active {
+  background: var(--wiki-inst-accent-soft) !important;
+  color: var(--wiki-inst-link-hover) !important;
+  transform: none !important;
+}
+
+/* -------------------------------------------------------------------------
+   Cabeçalhos de projeto / cards: uma família visual, sem arco-íris
+   ------------------------------------------------------------------------- */
+.project-header,
+.project-header.hub,
+.project-header.seed,
+.project-header.reino,
+.project-header.area51,
+.project-header.python-training,
+.project-header.pdv,
+.project-header.ete,
+.project-header.ink,
+.project-header.python,
+.project-header.python-tool,
+.project-header.git-tool,
+.project-header.vscode-tool,
+.project-header.github-tool {
+  background: var(--wiki-inst-header-bg) !important;
+  background-image: none !important;
+  color: var(--wiki-inst-text) !important;
+  border-bottom: 1px solid var(--wiki-inst-border);
+  padding: 16px 20px !important;
+}
+
+.project-header h1,
+.project-header h3 {
+  color: var(--wiki-inst-text) !important;
+  font-weight: 600;
+}
+
+.project-card {
+  box-shadow: none !important;
+  border: 1px solid var(--wiki-inst-border);
+}
+.project-card:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.feature-card {
+  background: var(--wiki-inst-surface) !important;
+  border: 1px solid var(--wiki-inst-border) !important;
+  border-radius: 6px;
+  box-shadow: none !important;
+}
+
+/* -------------------------------------------------------------------------
+   Trilhas (track cards): identidade por personagem, sem degradê
+   ------------------------------------------------------------------------- */
+.track-header {
+  color: var(--wiki-inst-text) !important;
+  background: var(--wiki-inst-header-bg) !important;
+  background-image: none !important;
+  border-bottom: 1px solid var(--wiki-inst-border);
+}
+
+.track-header.track-cliente {
+  background: var(--track-cliente-soft) !important;
+  background-image: none !important;
+  border-left: 4px solid var(--track-cliente);
+}
+
+.track-header.track-estagiario {
+  background: var(--track-estagiario-soft) !important;
+  background-image: none !important;
+  border-left: 4px solid var(--track-estagiario);
+}
+
+.track-header.track-socio {
+  background: var(--track-socio-soft) !important;
+  background-image: none !important;
+  border-left: 4px solid var(--track-socio);
+}
+
+.track-card {
+  box-shadow: none !important;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.track-card .track-body {
+  flex: 1;
+}
+
+.scenario-card {
+  background: var(--wiki-inst-surface) !important;
+  border-color: var(--wiki-inst-border);
+  transform: none !important;
+}
+
+.scenario-card:hover {
+  transform: none !important;
+  background: var(--wiki-inst-surface) !important;
+}
+
+.scenario-steps .step-label {
+  color: var(--wiki-inst-accent) !important;
+}
+
+.scenario-note {
+  border-left-color: var(--wiki-inst-border-strong);
+  background: var(--wiki-inst-header-bg);
+}
+
+/* -------------------------------------------------------------------------
+   Alertas e caixas especiais: fundo plano, borda esquerda
+   ------------------------------------------------------------------------- */
+.alert-beginner,
+.alert-intermediate,
+.alert-advanced {
+  background: var(--wiki-inst-surface) !important;
+  background-image: none !important;
+  border: 1px solid var(--wiki-inst-border);
+  border-left-width: 4px;
+}
+
+.alert-beginner {
+  border-left-color: #198754;
+}
+.alert-intermediate {
+  border-left-color: #b8860b;
+}
+.alert-advanced {
+  border-left-color: #b02a37;
+}
+
+.leigos-section,
+.estagiario-section {
+  background: var(--wiki-inst-accent-soft) !important;
+  background-image: none !important;
+  border: 1px solid var(--wiki-inst-border);
+  border-left: 4px solid var(--wiki-inst-accent);
+}
+
+/* -------------------------------------------------------------------------
+   Botão wiki legado
+   ------------------------------------------------------------------------- */
+.btn-wiki {
+  background: var(--wiki-inst-accent) !important;
+  background-image: none !important;
+  border-radius: 4px;
+  color: #fff !important;
+}
+.btn-wiki:hover {
+  transform: none !important;
+  filter: brightness(0.95);
+}
+
+/* -------------------------------------------------------------------------
+   Listas e timeline
+   ------------------------------------------------------------------------- */
+.feature-list li:before {
+  color: var(--wiki-inst-muted) !important;
+  content: "•";
+}
+
+/* -------------------------------------------------------------------------
+   Links no conteúdo (alinhar institucional)
+   ------------------------------------------------------------------------- */
+.wiki-content a:not(.btn):not(.btn-wiki):not(.nav-link):not(.navbar-brand),
+.wiki-sidebar a {
+  color: var(--wiki-inst-link) !important;
+}
+.wiki-content a:not(.btn):not(.btn-wiki):not(.nav-link):not(.navbar-brand):hover,
+.wiki-sidebar a:hover {
+  color: var(--wiki-inst-link-hover) !important;
+}
+
+/* Botões não herdam a cor de link de .wiki-content a */
+.wiki-content a.btn {
+  color: var(--bs-btn-color, #fff) !important;
+}
+
+.wiki-content a.btn:hover {
+  color: var(--bs-btn-hover-color, var(--bs-btn-color, #fff)) !important;
+}
+
+/* -------------------------------------------------------------------------
+   Animação de entrada: opcional e leve
+   ------------------------------------------------------------------------- */
+.wiki-content,
+.project-card {
+  animation: none !important;
+}
+
+/* -------------------------------------------------------------------------
+   Scrollbar neutra
+   ------------------------------------------------------------------------- */
+::-webkit-scrollbar-thumb {
+  background: var(--wiki-inst-border-strong) !important;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--wiki-inst-muted) !important;
+}
+
+/* -------------------------------------------------------------------------
+   Rodapé
+   ------------------------------------------------------------------------- */
+.wiki-footer {
+  background: var(--wiki-inst-header-bg) !important;
+  border-top: 1px solid var(--wiki-inst-border);
+  color: var(--wiki-inst-muted) !important;
+}
+
+/* -------------------------------------------------------------------------
+   wiki-unified: títulos que usavam --primary-color
+   ------------------------------------------------------------------------- */
+.feature-header h4,
+.module-header h5,
+.glossary-term h3,
+.glossary-letter {
+  color: var(--wiki-inst-text) !important;
+}
+
+/* -------------------------------------------------------------------------
+   Glossário (glossario.css): alfabeto e letras sem “botão primário” em massa
+   ------------------------------------------------------------------------- */
+.glossary-alphabet a {
+  background: var(--wiki-inst-surface) !important;
+  border: 1px solid var(--wiki-inst-border) !important;
+  color: var(--wiki-inst-link) !important;
+  font-weight: 600;
+}
+.glossary-alphabet a:hover {
+  background: var(--wiki-inst-accent-soft) !important;
+  border-color: var(--wiki-inst-accent) !important;
+  color: var(--wiki-inst-accent) !important;
+}
+
+.glossary-letter {
+  border-bottom-color: var(--wiki-inst-border-strong) !important;
+}
+
+.glossary-term {
+  box-shadow: none !important;
+  border-color: var(--wiki-inst-border) !important;
+  background: var(--wiki-inst-surface) !important;
+}
+
+/* -------------------------------------------------------------------------
+   Capa (wiki-home): hierarquia, trilhas, cards de situação, timeline
+   ------------------------------------------------------------------------- */
+.wiki-home {
+  line-height: 1.55;
+}
+
+.wiki-home h1 {
+  font-size: 1.75rem;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.wiki-home h2 {
+  font-size: 1.35rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--wiki-inst-text) !important;
+  margin: 0 0 0.35rem;
+}
+
+.wiki-home h3.h5,
+.wiki-home .track-header h3 {
+  font-size: 1.05rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--wiki-inst-text);
+}
+
+.wiki-home .scenario-card h4,
+.wiki-home .scenario-card .keep-h4 {
+  font-size: 1rem;
+  font-weight: 650;
+  color: var(--wiki-inst-text);
+  margin: 0 0 0.85rem;
+  line-height: 1.35;
+}
+
+.wiki-home .wiki-header {
+  margin-bottom: 28px !important;
+  padding: 24px 28px !important;
+}
+
+.wiki-home .wiki-quick-actions--trails .btn:nth-child(1) {
+  border-color: var(--track-cliente) !important;
+  color: var(--track-cliente) !important;
+}
+.wiki-home .wiki-quick-actions--trails .btn:nth-child(2) {
+  border-color: var(--track-estagiario) !important;
+  color: var(--track-estagiario) !important;
+}
+.wiki-home .wiki-quick-actions--trails .btn:nth-child(3) {
+  border-color: var(--track-socio) !important;
+  color: var(--track-socio) !important;
+}
+
+.wiki-home .alert {
+  border-radius: 6px;
+  padding: 14px 16px;
+}
+
+/* Trilhas: faixas com respiro e cor própria */
+.wiki-track {
+  margin: 0 -30px 28px;
+  padding: 22px 28px 28px;
+  border-top: 1px solid var(--wiki-inst-border);
+  border-bottom: 1px solid var(--wiki-inst-border);
+}
+
+.wiki-track + .wiki-track {
+  margin-top: 8px;
+}
+
+.wiki-track-heading {
+  margin-bottom: 1.25rem;
+  max-width: 46rem;
+}
+
+.wiki-track-kicker {
+  margin: 0 0 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.wiki-track-lead {
+  margin: 0;
+  color: var(--wiki-inst-muted);
+  font-size: 0.98rem;
+}
+
+.wiki-track--cliente {
+  background: color-mix(in srgb, var(--track-cliente-soft) 70%, var(--wiki-inst-surface));
+  border-left: 4px solid var(--track-cliente);
+}
+
+.wiki-track--cliente .wiki-track-kicker,
+.wiki-track--cliente h2 i {
+  color: var(--track-cliente);
+}
+
+.wiki-track--estagiario {
+  background: color-mix(in srgb, var(--track-estagiario-soft) 70%, var(--wiki-inst-surface));
+  border-left: 4px solid var(--track-estagiario);
+}
+
+.wiki-track--estagiario .wiki-track-kicker,
+.wiki-track--estagiario h2 i {
+  color: var(--track-estagiario);
+}
+
+.wiki-track--socio {
+  background: color-mix(in srgb, var(--track-socio-soft) 70%, var(--wiki-inst-surface));
+  border-left: 4px solid var(--track-socio);
+}
+
+.wiki-track--socio .wiki-track-kicker,
+.wiki-track--socio h2 i {
+  color: var(--track-socio);
+}
+
+.wiki-track--timeline,
+.wiki-track--support {
+  background: var(--wiki-inst-header-bg);
+  border-left: 4px solid var(--wiki-inst-accent);
+}
+
+.wiki-track--timeline .wiki-track-kicker,
+.wiki-track--timeline h2 i,
+.wiki-track--support .wiki-track-kicker,
+.wiki-track--support h2 i {
+  color: var(--wiki-inst-accent);
+}
+
+/* Cards de produto: PDV / CSO / Hub / Segurança */
+.product-card {
+  background: var(--wiki-inst-surface);
+  border: 1px solid var(--wiki-inst-border) !important;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.product-card--pdv {
+  border-top: 3px solid var(--product-pdv) !important;
+}
+
+.product-card--cso {
+  border-top: 3px solid var(--product-cso) !important;
+}
+
+.product-card--hub {
+  border-top: 3px solid var(--product-hub) !important;
+}
+
+.product-card--ink {
+  border-top: 3px solid var(--product-ink) !important;
+}
+
+.product-card--seguranca {
+  border-top: 3px solid var(--product-seguranca) !important;
+}
+
+.product-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.product-badge--pdv {
+  background: var(--product-pdv-soft);
+  color: var(--product-pdv);
+}
+
+.product-badge--cso {
+  background: var(--product-cso-soft);
+  color: var(--product-cso);
+}
+
+.product-badge--hub {
+  background: var(--product-hub-soft);
+  color: var(--product-hub);
+}
+
+.product-badge--ink {
+  background: var(--product-ink-soft);
+  color: var(--product-ink);
+}
+
+.product-badge--seguranca {
+  background: var(--product-seguranca-soft);
+  color: var(--product-seguranca);
+}
+
+.wiki-home .track-header:has(.product-badge) {
+  position: relative;
+  padding-right: 5.5rem;
+}
+
+.wiki-home .track-header .product-badge {
+  position: absolute;
+  top: 14px;
+  right: 12px;
+}
+
+.wiki-home .track-body > p {
+  font-size: 0.95rem;
+  color: var(--wiki-inst-muted);
+}
+
+/* Manual de situação: Ganho / Agora / Próximo como blocos */
+.wiki-home .scenario-steps {
+  counter-reset: situacao;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.wiki-home .scenario-steps li {
+  counter-increment: situacao;
+  position: relative;
+  margin: 0;
+  padding: 10px 12px 10px 42px;
+  border-radius: 6px;
+  background: var(--wiki-inst-canvas);
+  border: 1px solid var(--wiki-inst-border);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--wiki-inst-text);
+}
+
+.wiki-home .scenario-steps li::before {
+  content: counter(situacao);
+  position: absolute;
+  left: 10px;
+  top: 12px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: var(--wiki-inst-muted);
+}
+
+.wiki-home .scenario-steps li:nth-child(1) {
+  border-left: 3px solid var(--track-cliente);
+}
+
+.wiki-home .scenario-steps li:nth-child(1)::before {
+  background: var(--track-cliente);
+}
+
+.wiki-home .scenario-steps li:nth-child(2) {
+  border-left: 3px solid var(--wiki-inst-accent);
+}
+
+.wiki-home .scenario-steps li:nth-child(2)::before {
+  background: var(--wiki-inst-accent);
+}
+
+.wiki-home .scenario-steps li:nth-child(3) {
+  border-left: 3px solid var(--track-socio);
+}
+
+.wiki-home .scenario-steps li:nth-child(3)::before {
+  background: var(--track-socio);
+}
+
+.wiki-home .scenario-steps .step-label {
+  margin-bottom: 3px;
+  color: inherit !important;
+}
+
+.wiki-home .scenario-steps li:nth-child(1) .step-label {
+  color: var(--track-cliente) !important;
+}
+
+.wiki-home .scenario-steps li:nth-child(2) .step-label {
+  color: var(--wiki-inst-accent) !important;
+}
+
+.wiki-home .scenario-steps li:nth-child(3) .step-label {
+  color: var(--track-socio) !important;
+}
+
+/* Links de ação: chips, não texto corrido */
+.wiki-home .scenario-card .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.wiki-home .scenario-card .links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--wiki-inst-border);
+  border-radius: 4px;
+  background: var(--wiki-inst-header-bg);
+  color: var(--wiki-inst-link) !important;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  line-height: 1.2;
+}
+
+.wiki-home .scenario-card .links a:hover {
+  background: var(--wiki-inst-accent-soft);
+  border-color: var(--wiki-inst-accent);
+  color: var(--wiki-inst-link-hover) !important;
+}
+
+.wiki-home .support-card {
+  padding: 16px;
+  background: var(--wiki-inst-surface) !important;
+}
+
+.wiki-home .support-card .kicker {
+  color: var(--wiki-inst-accent);
+}
+
+.wiki-home .support-card .links a {
+  background: var(--wiki-inst-accent);
+  border-color: var(--wiki-inst-accent);
+  color: #fff !important;
+}
+
+.wiki-home .support-card .links a:hover {
+  filter: brightness(0.95);
+  color: #fff !important;
+}
+
+/* Linha do tempo: eixo vertical + anos em cápsula */
+.wiki-home .timeline {
+  position: relative;
+  margin: 0;
+  padding: 4px 0 4px 8px;
+}
+
+.wiki-home .timeline::before {
+  content: "";
+  position: absolute;
+  left: 107px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--wiki-inst-border-strong);
+}
+
+.wiki-home .timeline li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 24px;
+  padding: 14px 0;
+  border-bottom: none;
+  align-items: start;
+}
+
+.wiki-home .timeline li::after {
+  content: "";
+  position: absolute;
+  left: 102px;
+  top: 20px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--wiki-inst-surface);
+  border: 2px solid var(--wiki-inst-accent);
+  z-index: 1;
+}
+
+.wiki-home .timeline li:nth-child(odd) .event {
+  background: var(--wiki-inst-surface);
+}
+
+.wiki-home .timeline li:nth-child(even) .event {
+  background: var(--wiki-inst-accent-soft);
+}
+
+.wiki-home .timeline .year {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--wiki-inst-accent);
+  background: var(--wiki-inst-surface);
+  border: 1px solid var(--wiki-inst-border);
+  border-radius: 999px;
+  padding: 4px 8px;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.wiki-home .timeline .event {
+  color: var(--wiki-inst-text);
+  border: 1px solid var(--wiki-inst-border);
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+}
+
+.wiki-home .timeline .event strong {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--wiki-inst-text);
+}
+
+@media (max-width: 991px) {
+  .wiki-track {
+    margin-left: -20px;
+    margin-right: -20px;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .wiki-track {
+    margin-left: -15px;
+    margin-right: -15px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .wiki-home .timeline::before {
+    left: 14px;
+  }
+
+  .wiki-home .timeline li {
+    grid-template-columns: 1fr;
+    padding-left: 32px;
+    gap: 8px;
+  }
+
+  .wiki-home .timeline li::after {
+    left: 9px;
+    margin-left: 0;
+  }
+
+  .wiki-home .timeline .year {
+    width: fit-content;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Contraste: Bootstrap .text-muted é cinza de tema claro (ilegível no escuro)
+   ------------------------------------------------------------------------- */
+.text-muted,
+.text-secondary,
+.text-body-secondary,
+.form-text {
+  color: var(--wiki-inst-muted) !important;
+}
+
+[data-theme="dark"] .alert-secondary,
+[data-theme="dark"] .alert-light,
+[data-theme="dark"] .alert-info {
+  background: var(--wiki-inst-accent-soft) !important;
+  color: var(--wiki-inst-text) !important;
+  border-color: var(--wiki-inst-border) !important;
+}
+
+[data-theme="dark"] .alert-secondary a,
+[data-theme="dark"] .alert-light a,
+[data-theme="dark"] .alert-info a {
+  color: var(--wiki-inst-link) !important;
+}
+
+[data-theme="dark"] .wiki-header small,
+[data-theme="dark"] .track-header small,
+[data-theme="dark"] .wiki-track-lead {
+  color: var(--wiki-inst-muted) !important;
+  opacity: 1;
+}
+
+/* -------------------------------------------------------------------------
+   Manuais do PDV — superfícies claras herdadas da loja sob tema escuro
+   ------------------------------------------------------------------------- */
+[data-theme="dark"] .section-card,
+[data-theme="dark"] .screen-card,
+[data-theme="dark"] .step-card,
+[data-theme="dark"] .guides-section,
+[data-theme="dark"] .stack-note {
+  background: var(--wiki-inst-surface) !important;
+  border-color: var(--wiki-inst-border) !important;
+}
+
+[data-theme="dark"] .section-card :is(h2, h3),
+[data-theme="dark"] .step-card :is(h2, h3),
+[data-theme="dark"] .guides-section :is(h2, h3),
+[data-theme="dark"] .stack-note strong {
+  color: var(--wiki-inst-accent) !important;
+}
+
+[data-theme="dark"] .stack-note p {
+  color: var(--wiki-inst-muted) !important;
+}
+
+[data-theme="dark"] .screen-head {
+  background: var(--wiki-inst-header-bg) !important;
+  border-bottom-color: var(--wiki-inst-border) !important;
+}
+
+[data-theme="dark"] .screen-meta,
+[data-theme="dark"] .screen-notes {
+  color: var(--wiki-inst-muted) !important;
+}
+
+[data-theme="dark"] .proc-tags span {
+  background: var(--wiki-inst-accent-soft) !important;
+  border-color: var(--wiki-inst-border) !important;
+  color: var(--wiki-inst-link) !important;
+}
+
+[data-theme="dark"] .acceptance-box {
+  background: var(--wiki-inst-accent-soft) !important;
+  border-color: var(--wiki-inst-border) !important;
+}
+
+[data-theme="dark"] .acceptance-title,
+[data-theme="dark"] .acceptance-list {
+  color: var(--wiki-inst-accent) !important;
+}
+
+[data-theme="dark"] .process-table-wrap {
+  border-color: var(--wiki-inst-border) !important;
+}
+
+[data-theme="dark"] .process-table :is(th, td) {
+  border-bottom-color: var(--wiki-inst-border) !important;
+}
+
+[data-theme="dark"] .process-table th {
+  background: var(--wiki-inst-header-bg) !important;
+  color: var(--wiki-inst-muted) !important;
+}
+
+[data-theme="dark"] .callout-ok {
+  background: #12261a !important;
+  border-left-color: #3fb950 !important;
+}
+
+[data-theme="dark"] .callout-warn {
+  background: #2a2414 !important;
+  border-left-color: #d4a017 !important;
+}
+
+[data-theme="dark"] .manual-actions .btn-outline-primary,
+[data-theme="dark"] .manual-actions .btn-outline-secondary,
+[data-theme="dark"] .quick-nav .btn-outline-primary,
+[data-theme="dark"] .wiki-content .guides-section .btn-outline-success {
+  --bs-btn-color: var(--wiki-inst-link);
+  --bs-btn-border-color: var(--wiki-inst-border-strong);
+  --bs-btn-hover-color: var(--wiki-inst-link-hover);
+  --bs-btn-hover-bg: var(--wiki-inst-accent-soft);
+  --bs-btn-hover-border-color: var(--wiki-inst-link);
+  --bs-btn-active-color: var(--wiki-inst-link-hover);
+  --bs-btn-active-bg: var(--wiki-inst-accent-soft);
+  --bs-btn-active-border-color: var(--wiki-inst-link);
+}
+
+/* -------------------------------------------------------------------------
+   Portal de conhecimento (home) — entrada por busca e por intenção
+   ------------------------------------------------------------------------- */
+.wiki-home.wiki-portal .wiki-portal-hero {
+  padding: 30px 32px 26px !important;
+  margin-bottom: 10px !important;
+}
+
+.wiki-portal-kicker,
+.wiki-status-kicker {
+  margin: 0 0 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--wiki-inst-accent) !important;
+}
+
+.wiki-home .wiki-portal-hero h1 {
+  font-size: clamp(1.6rem, 2.6vw, 2rem);
+  margin-bottom: 8px;
+}
+
+.wiki-portal-lead {
+  max-width: 46rem;
+  margin: 0 0 4px;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--wiki-inst-muted) !important;
+}
+
+.wiki-search-shell {
+  position: relative;
+  max-width: 46rem;
+  margin-top: 18px;
+}
+
+.wiki-search-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.15rem;
+  color: var(--wiki-inst-muted);
+  pointer-events: none;
+}
+
+.wiki-search-input {
+  padding: 14px 116px 14px 46px !important;
+  font-size: 1.05rem;
+  border-radius: 8px !important;
+  border: 1px solid var(--wiki-inst-border-strong) !important;
+  background: var(--wiki-inst-surface) !important;
+  color: var(--wiki-inst-text) !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.wiki-search-input::placeholder {
+  color: var(--wiki-inst-muted) !important;
+  opacity: 0.9;
+}
+
+.wiki-search-input:focus {
+  border-color: var(--wiki-inst-accent) !important;
+  box-shadow: 0 0 0 3px rgba(10, 107, 133, 0.16);
+}
+
+.wiki-search-examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  max-width: 46rem;
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: var(--wiki-inst-muted);
+}
+
+.wiki-search-examples-label {
+  margin-right: 2px;
+}
+
+.wiki-search-chip {
+  padding: 3px 10px;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  border: 1px solid var(--wiki-inst-border);
+  border-radius: 999px;
+  background: var(--wiki-inst-surface);
+  color: var(--wiki-inst-link);
+  cursor: pointer;
+}
+
+.wiki-search-chip:hover,
+.wiki-search-chip:focus {
+  background: var(--wiki-inst-accent-soft);
+  border-color: var(--wiki-inst-accent);
+  color: var(--wiki-inst-link-hover);
+}
+
+.wiki-search-btn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  bottom: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 6px;
+  background: var(--wiki-inst-accent);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s ease-in-out;
+}
+
+.wiki-search-btn:hover,
+.wiki-search-btn:focus-visible {
+  background: var(--wiki-inst-link-hover);
+  color: #fff;
+}
+
+[data-theme="dark"] .wiki-search-btn {
+  color: #0d1117;
+}
+
+[data-theme="dark"] .wiki-search-btn:hover,
+[data-theme="dark"] .wiki-search-btn:focus-visible {
+  color: #0d1117;
+}
+
+.wiki-portal-section {
+  padding: 24px 0 22px;
+  border-bottom: 1px solid var(--wiki-inst-border);
+}
+
+.wiki-portal-section:last-of-type {
+  border-bottom: 0;
+  padding-bottom: 8px;
+}
+
+.wiki-home .wiki-portal-section > h2 {
+  font-size: 1.15rem;
+  margin-bottom: 10px;
+}
+
+.wiki-portal-section > p {
+  max-width: 46rem;
+  margin-bottom: 0;
+  font-size: 0.97rem;
+  line-height: 1.6;
+}
+
+.wiki-portal-section-lead {
+  max-width: 46rem;
+  margin-bottom: 10px !important;
+  color: var(--wiki-inst-muted);
+  font-size: 0.92rem;
+}
+
+.wiki-persona-grid,
+.wiki-product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.wiki-persona {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 16px 14px;
+  border: 1px solid var(--wiki-inst-border);
+  border-radius: 6px;
+  background: var(--wiki-inst-surface);
+  text-decoration: none;
+}
+
+.wiki-persona i {
+  font-size: 1.2rem;
+  color: var(--wiki-inst-accent);
+}
+
+.wiki-persona-title {
+  font-size: 1rem;
+  font-weight: 650;
+  color: var(--wiki-inst-text);
+}
+
+.wiki-persona-desc {
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--wiki-inst-muted);
+}
+
+.wiki-persona:hover {
+  border-color: var(--wiki-inst-accent);
+  background: var(--wiki-inst-accent-soft);
+}
+
+.wiki-product {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 18px 16px;
+  border: 1px solid var(--wiki-inst-border);
+  border-top: 3px solid var(--wiki-inst-border-strong);
+  border-radius: 6px;
+  background: var(--wiki-inst-surface);
+  text-decoration: none;
+}
+
+.wiki-product--pdv {
+  border-top-color: var(--product-pdv);
+}
+
+.wiki-product--cso {
+  border-top-color: var(--product-cso);
+}
+
+.wiki-product--hub {
+  border-top-color: var(--product-hub);
+}
+
+.wiki-product--ink {
+  border-top-color: var(--product-ink);
+}
+
+.wiki-product-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--wiki-inst-text) !important;
+}
+
+.wiki-product-function {
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: var(--wiki-inst-text);
+}
+
+.wiki-product-more {
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--wiki-inst-link) !important;
+}
+
+.wiki-product:hover {
+  border-color: var(--wiki-inst-border-strong);
+  background: var(--wiki-inst-header-bg);
+}
+
+.wiki-help-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.wiki-help-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--wiki-inst-border);
+  border-radius: 6px;
+  background: var(--wiki-inst-surface);
+  color: var(--wiki-inst-text) !important;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.wiki-help-link i {
+  color: var(--wiki-inst-accent);
+}
+
+.wiki-help-link:hover {
+  border-color: var(--wiki-inst-accent);
+  background: var(--wiki-inst-accent-soft);
+  color: var(--wiki-inst-link-hover) !important;
+}
+
+.wiki-resource-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 14px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wiki-resource-list a {
+  display: flex;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.wiki-resource-list a:hover {
+  border-color: var(--wiki-inst-border);
+  background: var(--wiki-inst-header-bg);
+}
+
+.wiki-resource-list i {
+  margin-top: 2px;
+  color: var(--wiki-inst-accent);
+}
+
+.wiki-resource-name {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 650;
+  color: var(--wiki-inst-text);
+}
+
+.wiki-resource-desc {
+  display: block;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--wiki-inst-muted);
+}
+
+.wiki-persona:hover .wiki-persona-title,
+.wiki-product:hover .wiki-product-name,
+.wiki-resource-list a:hover .wiki-resource-name {
+  text-decoration: underline;
+}
+
+.wiki-status-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 6px 0 22px;
+  padding: 12px 16px;
+  border: 1px dashed var(--wiki-inst-border-strong);
+  border-radius: 6px;
+  background: var(--wiki-inst-header-bg);
+  color: var(--wiki-inst-muted);
+  font-size: 0.88rem;
+}
+
+.wiki-status-line i {
+  margin-top: 2px;
+  color: var(--wiki-inst-accent);
+}
+
+.wiki-home .wiki-portal-history .timeline {
+  margin-top: 8px;
+}
+
+/* -------------------------------------------------------------------------
+   Estado dos produtos (status.html)
+   ------------------------------------------------------------------------- */
+.wiki-status-updated {
+  margin: 10px 0 0 !important;
+  font-size: 0.85rem;
+  color: var(--wiki-inst-muted) !important;
+}
+
+.wiki-home .wiki-status-table {
+  margin-bottom: 8px;
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--wiki-inst-text);
+  --bs-table-border-color: var(--wiki-inst-border);
+  color: var(--wiki-inst-text);
+}
+
+.wiki-home .wiki-status-table th {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--wiki-inst-muted);
+  border-bottom-color: var(--wiki-inst-border-strong);
+}
+
+.wiki-home .wiki-status-table td {
+  font-size: 0.92rem;
+  vertical-align: middle;
+}
+
+.wiki-status-note {
+  margin-top: 10px;
+  font-size: 0.88rem;
+  color: var(--wiki-inst-muted);
+}
+
+@media (max-width: 991.98px) {
+  .wiki-persona-grid,
+  .wiki-product-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .wiki-home.wiki-portal .wiki-portal-hero {
+    margin: 0 0 10px 0 !important;
+    padding: 20px 16px 18px !important;
+  }
+
+  .wiki-search-input {
+    font-size: 1rem;
+    padding: 12px 14px 12px 42px !important;
+  }
+
+  .wiki-search-icon {
+    left: 14px;
+  }
+
+  .wiki-resource-list {
+    grid-template-columns: 1fr;
+  }
+
+  .wiki-home .wiki-status-table {
+    min-width: 0;
+  }
+
+  .wiki-home .wiki-status-table thead {
+    display: none;
+  }
+
+  .wiki-home .wiki-status-table,
+  .wiki-home .wiki-status-table tbody,
+  .wiki-home .wiki-status-table tr,
+  .wiki-home .wiki-status-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .wiki-home .wiki-status-table tr {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--wiki-inst-border);
+  }
+
+  .wiki-home .wiki-status-table tr:last-child {
+    border-bottom: 0;
+  }
+
+  .wiki-home .wiki-status-table td {
+    padding: 2px 0;
+    border: 0;
+  }
+
+  .wiki-home .wiki-status-table td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 2px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--wiki-inst-muted);
+  }
+
+  .wiki-status-line {
+    margin-bottom: 16px;
+  }
+}
+

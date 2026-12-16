@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BioReator 4.0 | Wiki Cara Core</title>
+  <meta name="description" content="BioReator 4.0 Community 1.1.1: simulador desktop para aprendizado, cenários e análise didática de bioprocessos.">
+  <link href="../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/wiki.css">
+  <link rel="stylesheet" href="assets/css/wiki-unified.css">
+  <link rel="stylesheet" href="assets/css/wiki-institutional.css">
+  <link rel="stylesheet" href="assets/css/wiki-responsive.css">
+  <link rel="stylesheet" href="assets/css/bioreator-wiki.css">
+  <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+    <!-- Meta tags Open Graph -->
+    <meta property="og:title" content="BioReator 4.0 | Wiki Cara Core">
+    <meta property="og:description" content="BioReator 4.0 Community 1.1.1: simulador desktop para aprendizado, cenários e análise didática de bioprocessos.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://wiki.caracore.com.br/projeto-bioreator.html">
+    <meta property="og:image" content="https://wiki.caracore.com.br/assets/img/og-wiki-1200x630.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:site_name" content="Wiki Cara Core">
+    <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://wiki.caracore.com.br/projeto-bioreator.html">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": "https://wiki.caracore.com.br/projeto-bioreator.html#webpage",
+      "name": "BioReator 4.0",
+      "url": "https://wiki.caracore.com.br/projeto-bioreator.html",
+      "description": "BioReator 4.0 Community 1.1.1: simulador desktop para aprendizado, cenários e análise didática de bioprocessos.",
+      "inLanguage": "pt-BR",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://wiki.caracore.com.br/#website",
+        "name": "Wiki Cara Core",
+        "url": "https://wiki.caracore.com.br/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://caracore.com.br/#organization",
+        "name": "Cara Core Informática",
+        "url": "https://caracore.com.br/"
+      }
+    }
+  </script>
+</head>
+<body class="wiki-bioreator">
+  <nav class="navbar navbar-expand-md navbar-dark wiki-nav">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><i class="bi bi-journal-code"></i> Wiki Cara Core</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarWiki" aria-label="Alternar navegação">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarWiki">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="https://www.caracore.com.br/"><i class="bi bi-house"></i> Site Principal</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://www.caracore.com.br/portfolio.html#bioreator40"><i class="bi bi-briefcase"></i> Portfólio</a></li>
+          <li class="nav-item"><a class="nav-link" href="https://wiki.caracore.com.br/ecosistema.html" title="Mapa do ecossistema (Eco Mundo)"><i class="bi bi-globe2"></i> Mapa</a></li>
+          <li class="nav-item">
+            <button class="btn theme-toggle-btn" id="theme-toggle" aria-label="Alternar tema" title="Alternar tema">
+              <i class="bi bi-moon-stars-fill"></i>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="wiki-breadcrumb">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0">
+          <li class="breadcrumb-item"><a href="index.html">Wiki Home</a></li>
+          <li class="breadcrumb-item active">BioReator 4.0</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <main>
+  <div class="wiki-container">
+    <div class="wiki-content wiki-home">
+      <div class="wiki-header">
+        <h1><i class="bi bi-moisture"></i> BioReator 4.0</h1>
+        <p class="wiki-lede">Simulador desktop para estudo de bioprocessos baseado em modelos matemáticos, destinado ao aprendizado, a testes de cenários e à análise didática. A Community 1.1.1 está publicada para Windows.</p>
+      </div>
+      <div class="project-card mb-4">
+        <div class="project-body p-4">
+          <div class="alert alert-info" role="note">
+            A Community 1.1.1 está publicada desde 13/10/2026. Consulte a <a href="https://ru.caracore.com.br/" target="_blank" rel="noopener">loja do BioReator</a>, os <a href="https://ru.caracore.com.br/download.html#arquivos" target="_blank" rel="noopener">downloads, requisitos e hashes</a> ou a <a href="https://github.com/chmulato/caracore-ru-releases/releases/tag/bioreator-1.1.1" target="_blank" rel="noopener">release oficial no GitHub</a>.
+          </div>
+
+          <div class="row g-4">
+            <div class="col-md-6">
+              <h2 class="h5">Características da Community 1.1.1</h2>
+              <ul class="feature-list">
+                <li>Simulação em batelada de <em>Bradyrhizobium japonicum</em> com parâmetros didáticos configurados</li>
+                <li>Modelo de Monod com efeitos configurados de oxigênio, temperatura, pH, fase lag e decaimento celular</li>
+                <li>Gráficos ao vivo, biomassa viável e total, e critérios de término identificados</li>
+                <li>Exportação CSV e histórico local; UFC/mL é uma estimativa calculada, não uma contagem</li>
+                <li>Escala nominal configurável de 50 L a 10.000 L</li>
+              </ul>
+            </div>
+            <div class="col-md-6">
+              <h2 class="h5">Tecnologias e plataforma</h2>
+              <p>Aplicativo desktop para Windows x64, com Java 25 incluído. A interface usa JavaFX e o histórico local usa SQLite.</p>
+              <h2 class="h5 mt-4">Edições</h2>
+              <div class="table-responsive">
+                <table class="table table-sm bio-editions">
+                  <thead><tr><th>Recurso</th><th>Community 1.1.1</th><th>Premium</th></tr></thead>
+                  <tbody>
+                    <tr><td>Simulação de batelada</td><td>Disponível</td><td>Escopo em definição</td></tr>
+                    <tr><td>CSV e histórico local</td><td>Disponível</td><td>Escopo em definição</td></tr>
+                    <tr><td>Recursos adicionais</td><td>Não incluídos</td><td>Planejados; ainda não disponíveis</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="small mb-0">A edição Premium está planejada para 18/06/2027. Data, escopo e condições podem mudar; não está disponível na release atual.</p>
+            </div>
+          </div>
+
+          <section class="mt-4" aria-labelledby="publico-alvo">
+            <h2 class="h5" id="publico-alvo">Para quem é</h2>
+            <p>Estudantes, professores e pessoas interessadas em aprender sobre bioprocessos por meio de simulações e análise de cenários.</p>
+          </section>
+
+          <section class="mt-4" aria-labelledby="fluxo-modelo">
+            <h2 class="h5" id="fluxo-modelo">Como o modelo organiza os resultados</h2>
+            <p>O substrato sustenta o crescimento calculado; oxigênio, pH, temperatura e fase lag modulam a cinética configurada. O modelo também representa decaimento celular.</p>
+            <div class="bio-model-flow" role="img" aria-label="Diagrama: substrato alimenta o crescimento; oxigênio, pH, temperatura e fase lag influenciam o crescimento; o crescimento e o decaimento celular determinam a biomassa, e o simulador apresenta os resultados em gráficos e CSV.">
+              <div class="bio-model-node">Substrato</div>
+              <span class="bio-model-arrow" aria-hidden="true">→</span>
+              <div class="bio-model-stage">
+                <div class="bio-model-factors">O₂ · pH · Temperatura · Fase lag</div>
+                <div class="bio-model-node">Crescimento calculado</div>
+                <div class="bio-model-factors">Decaimento celular</div>
+              </div>
+              <span class="bio-model-arrow" aria-hidden="true">→</span>
+              <div class="bio-model-node">Biomassa</div>
+              <span class="bio-model-arrow" aria-hidden="true">→</span>
+              <div class="bio-model-node">Gráficos e CSV</div>
+            </div>
+          </section>
+
+          <section class="mt-4" aria-labelledby="primeiros-passos">
+            <h2 class="h5" id="primeiros-passos">Primeiros 5 minutos</h2>
+            <ol>
+              <li>Baixe e instale o pacote para Windows.</li>
+              <li>Abra o BioReator e confira o perfil e os parâmetros da carga.</li>
+              <li>Execute uma batelada e acompanhe as curvas e o critério de término.</li>
+              <li>Exporte o CSV para consultar os resultados.</li>
+            </ol>
+            <p><a href="https://ru.caracore.com.br/manual-bioreator.html" target="_blank" rel="noopener">Consulte o manual do operador</a> para instruções completas e <a href="https://ru.caracore.com.br/download.html#arquivos" target="_blank" rel="noopener">a página de download</a> para requisitos, tamanhos e hashes.</p>
+          </section>
+
+          <section class="mt-4" aria-labelledby="visao-interface">
+            <h2 class="h5" id="visao-interface">A interface da Community 1.1.1</h2>
+            <p>A aplicação roda localmente no Windows. O painel reúne condições da carga e variáveis calculadas; os gráficos acompanham a trajetória simulada e marcam o motivo do término.</p>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <figure class="mb-0">
+                  <img class="img-fluid rounded border" src="assets/img/bioreator-community-1.1.1-painel.png" width="1334" height="679" loading="lazy" decoding="async" alt="Captura real do painel inicial do BioReator 4.0 Community 1.1.1, com os setpoints, o kLa estimado e os campos de biomassa viável e total.">
+                  <figcaption class="small text-muted mt-2">Painel inicial da versão 1.1.1, capturado no pacote Windows.</figcaption>
+                </figure>
+              </div>
+              <div class="col-md-6">
+                <figure class="mb-0">
+                  <img class="img-fluid rounded border" src="assets/img/bioreator-community-1.1.1-final.png" width="1382" height="736" loading="lazy" decoding="async" alt="Captura real do BioReator 4.0 Community 1.1.1 ao final da batelada, com os gráficos e o marcador SUBSTRATE_DEPLETED.">
+                  <figcaption class="small text-muted mt-2">Batelada de referência concluída por esgotamento do substrato.</figcaption>
+                </figure>
+              </div>
+            </div>
+            <p class="mt-3 mb-0">O SQLite guarda o histórico no computador, mas esta edição não tem uma tela de consulta/listagem de lotes. Consulte a <a href="https://ru.caracore.com.br/referencia-bioreator.html#privacidade" target="_blank" rel="noopener">nota de privacidade e localização dos dados</a>.</p>
+          </section>
+
+          <section class="alert alert-warning mt-4 mb-0" aria-labelledby="limites-modelo">
+            <h2 class="h5" id="limites-modelo">Limitações da Community 1.1.1</h2>
+            <ul class="mb-0">
+              <li>É uma ferramenta didática e não substitui experimentação real nem controle de processo.</li>
+              <li>Não lê sensores de planta; os parâmetros são demonstrativos e não há validação experimental publicada para esta simulação.</li>
+              <li>Biomassa viável e UFC/mL são estimativas calculadas, não contagens laboratoriais.</li>
+              <li>Não representa contaminação ou identidade de cepa, não se destina à validação regulatória e não garante desempenho industrial.</li>
+            </ul>
+          </section>
+
+          <section class="mt-4" aria-labelledby="pacote">
+            <h2 class="h5" id="pacote">Community 1.1.1 para Windows</h2>
+            <p>O pacote inclui Java 25 e não possui assinatura digital. Veja os formatos disponíveis na <a href="https://github.com/chmulato/caracore-ru-releases/releases/tag/bioreator-1.1.1" target="_blank" rel="noopener">release oficial</a>. Requisitos, tamanhos e hashes estão na <a href="https://ru.caracore.com.br/download.html#arquivos" target="_blank" rel="noopener">página de download</a>.</p>
+          </section>
+
+          <div class="wiki-actions mt-4">
+            <a href="bioreator-tecnico.html" class="btn-wiki">
+              <i class="bi bi-calculator"></i> Modelo, curva e critérios
+            </a>
+            <a href="https://ru.caracore.com.br/exemplo-bioreator.html" class="btn-wiki" target="_blank" rel="noopener">
+              <i class="bi bi-moisture"></i> Exemplo na loja
+            </a>
+            <a href="https://ru.caracore.com.br/manual-bioreator.html" class="btn-wiki" target="_blank" rel="noopener">
+              <i class="bi bi-journal-text"></i> Manual do operador
+            </a>
+            <a href="https://www.caracore.com.br/portfolio.html#bioreator40" class="btn-wiki" target="_blank" rel="noopener">
+              <i class="bi bi-globe"></i> Portfólio Cara Core
+            </a>
+            <a href="https://wiki.caracore.com.br/ecosistema.html" class="btn-wiki">
+              <i class="bi bi-globe2"></i> Mapa do ecossistema
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  </main>
+  <footer class="wiki-footer">
+      <div class="container">
+          <p>&copy; 2026 Cara Core Informática - CNPJ: 23.969.028/0001-37</p>
+          <p>Wiki como centro de alinhamento (Cliente, Estagiário e Sócio) — história, cenários e padrão de execução.</p>
+          <div class="mt-2">
+              <a href="https://www.caracore.com.br/politica/politica-privacidade.html" class="text-light me-3">
+                  <i class="bi bi-shield-lock"></i> Política de Privacidade
+              </a>
+              <a href="https://www.caracore.com.br/" class="text-light">
+                  <i class="bi bi-house"></i> Site Principal
+              </a>
+          </div>
+      </div>
+  </footer>
+
+  <script src="../assets/vendor/bootstrap/js/bootstrap-collapse.js"></script>
+  <script src="assets/js/theme-toggle.js"></script>
+  <script src="assets/js/wiki.js"></script>
+</body>
+</html>
