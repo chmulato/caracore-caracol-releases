@@ -1340,6 +1340,13 @@ table.sf-table .sf-num {
     margin-top: 6px;
 }
 
+/* Celular estreito: empilha os fatos — o número de 1.65rem estoura a meia coluna e cria rolagem horizontal a 360px. */
+@media (max-width: 479px) {
+    .key-facts {
+        grid-template-columns: 1fr;
+    }
+}
+
 .highlight-soft {
     background: var(--sf-accent-soft);
     border-left: 3px solid var(--sf-accent);
@@ -1447,6 +1454,19 @@ code {
 
     .key-facts {
         grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Tablet (768-1023): o nav medido a 768px tocava a borda do conteúdo sem
+   folga; gap e fonte menores mantêm os 8 itens em uma linha só dentro dos
+   56px fixos do header, inclusive com fonte de reserva. */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .sf-nav ul {
+        gap: 4px 8px;
+    }
+
+    .sf-nav a {
+        font-size: 0.78rem;
     }
 }
 
