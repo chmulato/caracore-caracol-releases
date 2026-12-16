@@ -26,6 +26,15 @@
     --sf-gutter: clamp(14px, 4vw, 24px);
     --sf-pad-main-top: clamp(20px, 3vw, 28px);
     --sf-pad-main-bottom: clamp(40px, 6vw, 64px);
+    /* Cores dos ícones de negócio dos produtos (cartões #produtos e hub da wiki).
+       Minerador dourado e BioReator verde seguem as identidades declaradas nos
+       cartões («preto e dourado», «verde cintilante»); Reino roxo e Circuito ciano
+       completam a série com contraste sobre --sf-elevated e sem repetir o azul do
+       --sf-accent. */
+    --sf-icon-minerador: #d29922;
+    --sf-icon-bioreator: #3fb950;
+    --sf-icon-reino: #a371f7;
+    --sf-icon-circuito: #39c5cf;
 }
 
 *,
@@ -1155,6 +1164,74 @@ table.sf-table .sf-num {
 
 .sf-card-foot {
     margin: auto 0 0;
+}
+
+/* --- Ícones de negócio dos produtos ------------------------------------
+   Contêiner de tamanho fixo com o conteúdo centralizado por flex; a cor vem
+   de tokens em :root (foreground via --sf-icon-fg, fundo suave via
+   --sf-icon-bg). São decorativos, sempre pareados com o título visível do
+   cartão: o invólucro leva aria-hidden="true" no HTML. O único movimento é a
+   elevação no hover do cartão, restringida a quem não pede motion reduzido. */
+
+.sf-prod-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin: 0 0 14px;
+    border-radius: var(--sf-radius-sm);
+    background: var(--sf-icon-bg, var(--sf-accent-soft));
+    color: var(--sf-icon-fg, var(--sf-accent));
+    flex-shrink: 0;
+}
+
+.sf-prod-icon svg {
+    display: block;
+    width: 26px;
+    height: 26px;
+}
+
+.sf-prod-icon--minerador {
+    --sf-icon-fg: var(--sf-icon-minerador);
+    --sf-icon-bg: rgba(210, 153, 34, 0.13);
+}
+
+.sf-prod-icon--bioreator {
+    --sf-icon-fg: var(--sf-icon-bioreator);
+    --sf-icon-bg: rgba(63, 185, 80, 0.13);
+}
+
+.sf-prod-icon--reino {
+    --sf-icon-fg: var(--sf-icon-reino);
+    --sf-icon-bg: rgba(163, 113, 247, 0.13);
+}
+
+.sf-prod-icon--circuito {
+    --sf-icon-fg: var(--sf-icon-circuito);
+    --sf-icon-bg: rgba(57, 197, 207, 0.13);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .sf-prod-icon {
+        transition: transform 0.2s ease;
+    }
+
+    .sf-card-flat:hover .sf-prod-icon {
+        transform: translateY(-2px);
+    }
+}
+
+@media (max-width: 479px) {
+    .sf-prod-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .sf-prod-icon svg {
+        width: 23px;
+        height: 23px;
+    }
 }
 
 .sf-grid-landing {
