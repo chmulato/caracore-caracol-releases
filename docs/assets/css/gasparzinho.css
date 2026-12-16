@@ -1,0 +1,89 @@
+/* Gasparzinho: convite fantasma discreto da vitrine do Caracol Lab.
+   Mesma pegada do convite do Gaspar na matriz (caracore-site, main.css),
+   sem importar os 75 KB dela: faixa de z-index abaixo do .sf-header (120)
+   e do .sf-modal (300), corte de breakpoints do Caracol (1024) em vez do
+   1279.98 da matriz e sem cartão-convite — abaixo de 1024 o fantasma
+   simplesmente não aparece. O JS que passeia o personagem (.gasparzinho-passeio.js)
+   esconde o convite quando a coluna de conteúdo ocupa a margem direita,
+   para nunca cobrir leitura. */
+
+.gasparzinho-invite {
+    position: fixed;
+    right: max(0.625rem, env(safe-area-inset-right));
+    bottom: max(0.875rem, env(safe-area-inset-bottom));
+    z-index: 105;
+    display: none;
+    width: 60px;
+    text-decoration: none;
+    transition: transform 160ms ease;
+}
+
+@media (min-width: 1024px) {
+    .gasparzinho-invite {
+        display: block;
+    }
+}
+
+.gasparzinho-invite:hover,
+.gasparzinho-invite:focus-visible {
+    transform: translateY(-3px);
+}
+
+.gasparzinho-invite:focus-visible {
+    outline: 3px solid var(--sf-accent, #58a6ff);
+    outline-offset: 4px;
+    border-radius: 1rem;
+}
+
+.gasparzinho-invite-travel {
+    display: block;
+    will-change: transform;
+}
+
+.gasparzinho-invite-float {
+    display: block;
+    width: 100%;
+    opacity: 0.72;
+    animation: gasparzinho-flutua 7s ease-in-out infinite;
+    will-change: transform;
+    transition: opacity 160ms ease;
+}
+
+.gasparzinho-invite:hover .gasparzinho-invite-float,
+.gasparzinho-invite:focus-visible .gasparzinho-invite-float {
+    opacity: 1;
+    animation-play-state: paused;
+}
+
+.gasparzinho-invite-float img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.45));
+}
+
+@keyframes gasparzinho-flutua {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(-1.5deg); }
+    50% { transform: translate3d(0, -9px, 0) rotate(1.5deg); }
+}
+
+/* Sem hover, o personagem fica um pouco mais presente para o toque achar. */
+@media (hover: none) {
+    .gasparzinho-invite-float {
+        opacity: 0.86;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gasparzinho-invite,
+    .gasparzinho-invite-float {
+        animation: none;
+        transition: none;
+    }
+}
+
+@media print {
+    .gasparzinho-invite {
+        display: none;
+    }
+}
