@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /assets/inc/
+Disallow: /wiki/assets/inc/
 Sitemap: https://caracol.caracore.com.br/sitemap.xml
