@@ -48,8 +48,10 @@ Fragmentos: docs/assets/inc/store-nav.html, store-footer.html; docs/wiki/assets/
 ## SEO público
 
 docs/sitemap.xml — 19 URLs canônicas (10 da vitrine + 9 da wiki), lastmod 2026-12-16.
-docs/robots.txt — Allow /, Disallow /assets/inc/ (fragmentos), Sitemap apontando para o arquivo acima.
+docs/robots.txt — Allow /, Disallow /assets/inc/ e /wiki/assets/inc/ (fragmentos), Sitemap apontando para o arquivo acima.
 Metadados: vitrine com canonical + OG + twitter em todas as 10 páginas; wiki com canonical + OG + twitter nas 9 páginas.
+JSON-LD (schema.org, WebPage com isPartOf WebSite e publisher Cara Core Informática) nas 10 páginas da vitrine e nas 9 páginas da wiki (hub e projetos).
+Breadcrumb da wiki: 3 níveis (Início › página intermediária › página atual) em projeto-bioreator.html desde 16/12/2026 (B-1 e A-7 fechados).
 
 ## CSS principal
 
