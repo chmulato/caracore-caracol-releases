@@ -27,11 +27,11 @@ download.html — como começar (acesso para educação pelo canal da escola).
 10 imagens em docs/assets/img/; legendas no recorte educacional da escola (sem menções a governo, SSO corporativo ou produtos aposentados).
 Sem listagem de arquivos nem especificação de formato na página.
 
-Temas: 01 fluxo OIDC · 02 rede federada · 03 cloud · 04 federação entre organizações · 05 rapidez setup · 06 integração · 07 workshop · 08 colaboração técnica · 09 Docker · 10 transformação digital.
+Temas: 01 fluxo OIDC · 02 rede federada · 03 cloud · 04 federação em aula · 05 rapidez setup · 06 integração · 07 workshop · 08 colaboração técnica · 09 Docker · 10 as quatro ferramentas.
 
 ## Wiki
 
-docs/wiki/index.html — índice das quatro ferramentas com lojas dedicadas e rotas de wiki local e canônica.
+docs/wiki/index.html — índice das quatro ferramentas com lojas dedicadas e rotas de wiki local; a wiki pertence integralmente a caracol.caracore.com.br/wiki/.
 docs/wiki/projeto-minerador.html · projeto-bioreator.html · projeto-reino.html · projeto-python.html (Circuito Ferradura)
 docs/wiki/bioreator-tecnico.html — apresentação técnica do BioReator 4.0 / Reactur 4.0.
 docs/wiki/circuito/ — roteiro-pedagogico.html, faq.html, entregas.html.
@@ -44,6 +44,12 @@ Assets do wiki: docs/wiki/assets/css/wiki.css (acento --caracol-accent), wiki-in
 
 scripts/sync_store_shell.py — cabeçalho e rodapé em todas as páginas docs/*.html e docs/wiki/*.html.
 Fragmentos: docs/assets/inc/store-nav.html, store-footer.html; docs/wiki/assets/inc/wiki-nav.html, wiki-footer.html.
+
+## SEO público
+
+docs/sitemap.xml — 19 URLs canônicas (10 da vitrine + 9 da wiki), lastmod 2026-12-16.
+docs/robots.txt — Allow /, Disallow /assets/inc/ (fragmentos), Sitemap apontando para o arquivo acima.
+Metadados: vitrine com canonical + OG + twitter em todas as 10 páginas; wiki com canonical + OG + twitter nas 9 páginas.
 
 ## CSS principal
 
