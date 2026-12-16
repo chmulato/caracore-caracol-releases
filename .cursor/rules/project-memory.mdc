@@ -1,20 +1,21 @@
 ---
-description: Memória da loja Suporte Área 51 — caracore-area51-releases; vitrine area51.caracore.com.br
+description: Memória da vitrine Caracol Lab Escola e Aprendizado — caracore-caracol-releases; caracol.caracore.com.br
 alwaysApply: true
 ---
 
-# Memória da Loja — caracore-area51-releases
+# Memória da Vitrine — caracore-caracol-releases
 
 ## Repositório e papel
-- **caracore-area51-releases:** loja (vitrine) do **Suporte Área 51**.
-- **URL:** https://area51.caracore.com.br/
+- **caracore-caracol-releases:** vitrine pública da **Caracol Lab Escola e Aprendizado**.
+- **URL:** https://caracol.caracore.com.br/
 - **Publicação:** GitHub Pages a partir de **docs/**.
-- **Oficina:** caracore-area51
+- **Produtos:** Minerador 4.0, BioReator 4.0 / Reactur 4.0, Reino OIDC e Circuito Ferradura.
 
 ## Matriz
-- **Portfólio:** `portfolio.html#area-51`
-- **Posicionamento:** serviço institucional B2B / consulta
+- **Portfólio:** `portfolio.html` (caracore-site)
+- **Posicionamento:** escola e aprendizado em tecnologia; acesso 100% gratuito para educação.
 
 ## Convenções
-- Footer → portfólio `#area-51`
-- Distinto do **Reino OIDC** (oidc.caracore.com.br) — produto educativo imersivo.
+- Cada ferramenta mantém loja dedicada: ete.caracore.com.br (Minerador), ru.caracore.com.br (BioReator), oidc.caracore.com.br (Reino) e circuito.caracore.com.br (Circuito).
+- Códigos-fonte privados; titularidade Cara Core Informática (CNPJ 23.969.028/0001-37).
+- Convite do Gasparzinho preservado em docs/index.html e docs/wiki/index.html (assets de css, js e img dedicados).

@@ -1,12 +1,12 @@
-# Memória da loja — Área 51 (caracore-area51-releases)
+# Memória da vitrine — Caracol Lab Escola e Aprendizado (caracore-caracol-releases)
 
-Referência interna para manutenção da vitrine em docs/. Publicação: https://area51.caracore.com.br/
+Referência interna para manutenção da vitrine em docs/. Publicação: https://caracol.caracore.com.br/
 
 ## Posicionamento
 
-- Produto Área 51: titularidade Governo Federal; implementação Cara Core (Suporte Área 51).
-- Oficina (caracore-area51): baseline e operação.
-- Loja (este repo): HTML/CSS institucional e documentação do produto.
+- Escola e aprendizado em tecnologia da Cara Core Informática; códigos-fonte privados.
+- Quatro ferramentas da casa com acesso 100% gratuito para educação: Minerador 4.0, BioReator 4.0 / Reactur 4.0, Reino OIDC e Circuito Ferradura.
+- Lojas dedicadas: ete.caracore.com.br (Minerador), ru.caracore.com.br (BioReator), oidc.caracore.com.br (Reino), circuito.caracore.com.br (Circuito).
 
 ## Mapa do site (rodapé 01–11)
 
@@ -19,30 +19,26 @@ Menu mobile: idem + FAQ + Licença (antes de Contato).
 
 produto.html · apresentacao-tecnica.html · download.html · licenca-uso.html
 
-apresentacao-tecnica.html — documentação técnica institucional (arquitetura, fluxo OIDC, entrega licenciada).
-download.html — como começar (entrega licenciada).
+apresentacao-tecnica.html — visão arquitetural das ferramentas da escola (OIDC/Keycloak, laboratório, segurança) com rotas para as wikis dos produtos.
+download.html — como começar (acesso para educação pelo canal da escola).
 
 ## Galeria (galeria.html)
 
-10 imagens em docs/assets/img/; legendas alinhadas aos prompts caracore-area51/marketing/prompts/01–10.
+10 imagens em docs/assets/img/; legendas no recorte educacional da escola (sem menções a governo, SSO corporativo ou produtos aposentados).
 Sem listagem de arquivos nem especificação de formato na página.
 
-Temas: 01 fluxo OIDC · 02 rede federada · 03 cloud OIDC · 04 federação gov · 05 rapidez setup · 06 integração empresarial · 07 workshop · 08 colaboração técnica · 09 Docker · 10 transformação digital gov.
+Temas: 01 fluxo OIDC · 02 rede federada · 03 cloud · 04 federação entre organizações · 05 rapidez setup · 06 integração · 07 workshop · 08 colaboração técnica · 09 Docker · 10 transformação digital.
 
 ## Wiki
 
-docs/wiki/index.html — índice com ordem de leitura e versão baseline (0.1.0-dev)
-docs/wiki/o-que-e-area51.html — definição fiel (titularidade, níveis, loja · wiki · entrega)
-docs/wiki/o-que-recebe-entrega.html — estrutura do pacote, comandos e referência de lab
-docs/wiki/componentes-entrega.html — inventário baseline + diagramas Mermaid
-docs/wiki/fronteiras-seguranca.html — AREA51_FRONTIER_* / OIDC_*, PKCE, JWT, validate_baseline
-docs/wiki/fluxo-oidc-referencia.html — fluxo OIDC de referência (integração cliente; não checkout loja)
-docs/wiki/fluxo-oidc-vitrine.html — redirect legado → fluxo-oidc-referencia.html
-docs/wiki/projeto-area51.html — hub da documentação do produto
+docs/wiki/index.html — índice das quatro ferramentas com lojas dedicadas e rotas de wiki local e canônica.
+docs/wiki/projeto-minerador.html · projeto-bioreator.html · projeto-reino.html · projeto-python.html (Circuito Ferradura)
+docs/wiki/bioreator-tecnico.html — apresentação técnica do BioReator 4.0 / Reactur 4.0.
+docs/wiki/circuito/ — roteiro-pedagogico.html, faq.html, entregas.html.
 
-Assets: docs/wiki/assets/css/wiki-diagrams.css · docs/wiki/assets/js/wiki-mermaid.js
-Tema escuro: store-public.css + wiki-loja-align.css (data-loja-shell="1").
-Diagramas: Mermaid (flowchart, sequenceDiagram) com tema neutral.
+Convite do Gasparzinho (preservado): docs/assets/css/gasparzinho.css, docs/assets/js/gasparzinho-passeio.js, docs/assets/img/gasparzinho-fantasma.png; marcação em docs/index.html e docs/wiki/index.html.
+
+Assets do wiki: docs/wiki/assets/css/wiki.css (acento --caracol-accent), wiki-institutional.css, wiki-diagrams.css; docs/wiki/assets/js/wiki-mermaid.js.
 
 ## Sincronização
 
@@ -55,11 +51,11 @@ docs/assets/css/store-public.css (--sf-gutter, sf-header, sf-footer, sf-product-
 
 ## Tom editorial
 
-Comercial e institucional — linguagem acessível, foco em benefícios e contratação.
+Escola e aprendizado — linguagem acessível, foco em educação e nas quatro ferramentas.
 Detalhes técnicos (protocolos, arquitetura, stack) ficam em apresentacao-tecnica.html e wiki.
 Evitar jargão (OIDC, PKCE, Docker, baseline) nas páginas comerciais: index, produto, servicos, download, faq.
-Menu item 06: «Como começar» (download.html). Tagline: identidade e acesso institucional — produto licenciado e serviços Cara Core.
+Menu item 06: «Como começar» (download.html). Tagline: Quatro ferramentas da casa com acesso 100% gratuito para educação.
 
 ## index.html
 
-Hero: única imagem (02 rede federada). Demais secções: cards texto (sf-card-flat). CTAs principais: serviços e contato. Galeria concentra as 10 figuras.
+Hero: logotipo (caracol-lab-logo.svg) + chips (acesso gratuito para educação, quatro produtos, ferramentas reais, códigos-fonte privados). Seção #produtos com os quatro cartões. Galeria concentra as 10 figuras.

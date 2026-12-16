@@ -4,7 +4,7 @@
 
 ## 1. Papel deste repositório
 
-- **Superfície:** loja e vitrine pública da Área 51 (`area51.caracore.com.br`), publicada por `docs/` — frente **Site Builder**.
+- **Superfície:** vitrine pública da Caracol Lab Escola e Aprendizado (`caracol.caracore.com.br`), publicada por `docs/` — frente **Site Builder**.
 - **Cerca:** `docs/` e os ativos desta vitrine. Código-fonte, testes e build não moram aqui.
 
 ## 2. Separação de superfícies (vitrine × aplicação)
