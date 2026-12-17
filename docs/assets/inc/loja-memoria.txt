@@ -24,7 +24,7 @@ download.html — como começar (acesso para educação pelo canal da escola).
 ## Galeria (galeria.html)
 
 10 imagens em docs/assets/img/; legendas no recorte educacional da escola (sem menções a governo, SSO corporativo ou produtos aposentados).
-Sete das dez são cópias WebP otimizadas (02, 03, 05, 06, 07, 08 e 09; mesmas dimensões 1672×941, qualidade 82, ~1,2 MB no total contra ~13,7 MB dos PNG); os PNG originais seguem no repositório. Galeria e imprensa apontam para os WebP.
+Oito das dez são cópias WebP otimizadas (02, 03, 05, 06, 07, 08, 09 e 10; mesmas dimensões 1672×941, qualidade 82, ~1,2 MB no total contra ~14,2 MB dos PNG); os PNG originais seguem no repositório. Galeria, imprensa e o hero da home apontam para os WebP.
 
 Temas: 01 fluxo OIDC · 02 rede federada · 03 cloud · 04 federação em aula · 05 rapidez setup · 06 integração · 07 workshop · 08 colaboração técnica · 09 Docker · 10 as quatro ferramentas.
 
@@ -65,7 +65,7 @@ Menu item 06: «Como começar» (download.html). Tagline: Quatro ferramentas da 
 
 ## index.html
 
-Hero: h1 «Aprenda tecnologia usando as ferramentas de verdade», lede com o convite para experimentar, chips (estudo pessoal gratuito, quatro ferramentas reais, offline no navegador, aprender jogando) e imagem 10_quatro_ferramentas.png com o caracol decorativo (.cl-snail).
+Hero: h1 «Aprenda tecnologia usando as ferramentas de verdade», lede com o convite para experimentar, chips (estudo pessoal gratuito, quatro ferramentas reais, offline no navegador, aprender jogando) e imagem 10_quatro_ferramentas.webp com o caracol decorativo (.cl-snail).
 #produtos: quatro cartões .cl-card (camada lúdica em store-public.css, escopada a .store-landing) com badge de versão, captura real do produto, números medidos em .cl-stats e nota de licença quando cabe (Circuito: R$ 5,00 por aluno matriculado/mês).
 Capturas dos cartões: minerador-simulador-terras-raras.webp (recorte sem chrome do navegador), bioreator-painel-community.webp (captura 1.1.1, legenda declara a release atual 1.1.2), reino-lady-oauth.webp e circuito-arte-curso.webp — todas reais, de repos próprios.
 #pacote mantém os três cartões de materiais; #acesso-educacao virou «Como funciona o acesso» (estudo pessoal gratuito × instituições e escolas, com a ressalva F-1 do Circuito) e uma linha fina sobre códigos-fonte privados; CTA «Bora começar?».
