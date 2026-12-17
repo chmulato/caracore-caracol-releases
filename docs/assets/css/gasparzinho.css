@@ -65,26 +65,26 @@
     50% { transform: translate3d(0, -8px, 0); }
 }
 
-/* Balão de convite: nasce invisível para o JS poder medir a largura antes de
-   decidir se há margem livre ao lado do fantasma; aparece só com a classe
-   has-bubble-room, com a seta apontando para o personagem. */
+/* Cartão-convite: nasce invisível para o JS poder medir a largura antes de
+   decidir se há espaço; aparece com a classe has-bubble-room, com a seta
+   apontando para o personagem. Nas resoluções maiores o JS libera o cartão
+   mesmo quando a margem direita é curta, para o link ficar visível. */
 .gasparzinho-invite-bubble {
     position: absolute;
     right: calc(100% + 10px);
     bottom: 6px;
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: 10px;
     visibility: hidden;
     opacity: 0;
     width: max-content;
-    max-width: 220px;
-    padding: 8px 11px;
-    border: 1px solid var(--sf-border, #30363d);
-    border-radius: 10px;
-    background: var(--sf-elevated, #21262d);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
-    color: var(--sf-text, #e6edf3);
-    font-size: 0.78rem;
-    line-height: 1.45;
+    max-width: 260px;
+    padding: 10px 14px;
+    border: 0;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
     text-align: left;
     transition: opacity 160ms ease;
 }
@@ -96,21 +96,47 @@
     bottom: 14px;
     width: 10px;
     height: 10px;
-    background: var(--sf-elevated, #21262d);
-    border-right: 1px solid var(--sf-border, #30363d);
-    border-top: 1px solid var(--sf-border, #30363d);
+    background: #ffffff;
     transform: rotate(45deg);
 }
 
-.gasparzinho-invite-bubble strong {
+.gasparzinho-invite-bubble-icon {
+    flex: 0 0 auto;
     display: block;
-    font-size: 0.82rem;
-    font-weight: 600;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: #157f5f;
+    color: #ffffff;
 }
 
-.gasparzinho-invite-bubble span {
+.gasparzinho-invite-bubble-icon svg {
     display: block;
-    color: var(--sf-muted, #8b949e);
+    width: 22px;
+    height: 22px;
+    margin: 6px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.gasparzinho-invite-bubble-body strong {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #10241c;
+}
+
+.gasparzinho-invite-bubble-body span {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #157f5f;
 }
 
 .gasparzinho-invite.has-bubble-room .gasparzinho-invite-bubble {
