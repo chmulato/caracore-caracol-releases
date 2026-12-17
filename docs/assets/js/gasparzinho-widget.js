@@ -1,9 +1,12 @@
 /**
  * Vitrine do Caracol Lab — controle do widget do Gasparzinho.
  * A flutuação vertical (ciclo de 3.5 s, só translateY) é CSS puro em
- * gasparzinho.css; este script decide onde o convite pode aparecer: esconde
- * o fantasma quando a margem direita não tem espaço para ele e abre o
- * cartão-convite com o link junto — onde o fantasma aparece, o link aparece.
+ * gasparzinho.css; este script decide quem convida na faixa atual: na banda
+ * desktop (≥ 1024 px) com margem direita para o próprio fantasma, o fantasma
+ * patrulha o canto e o cartão-convite abre junto; em qualquer outra caso
+ * (tablet, celular ou janela desktop estreita demais), um chip-link com a
+ * mesma loja assume o canto e o fantasma fica escondido — os dois elementos
+ * nunca aparecem simultaneamente na mesma tela.
  * Também registra o service worker (docs/sw.js) que mantém os ativos do
  * widget disponíveis offline. IIFE leve, sem dependências externas.
  */
@@ -12,7 +15,6 @@
 
   var invite = document.querySelector('.gasparzinho-invite');
   if (!invite) return;
-  var bubble = invite.querySelector('.gasparzinho-invite-bubble');
 
   /* Direita da coluna de conteúdo: o .sf-header-inner carrega o mesmo
      max-width (--sf-max) do main, então serve de régua em qualquer página
@@ -25,16 +27,16 @@
     return (vw + Math.min(vw, maxW)) / 2;
   }
 
+  var DESKTOP_MIN = 1024;
+  var desktopQuery = window.matchMedia('(min-width: ' + DESKTOP_MIN + 'px)');
+
   function update() {
     var margin = document.documentElement.clientWidth - colRight();
     var width = invite.offsetWidth || 60;
-    var visible = margin >= width;
-    invite.style.visibility = visible ? 'visible' : 'hidden';
-    if (!bubble) return;
-    /* O cartão-convite nasce invisível (visibility: hidden) e o offsetWidth
-       mede a largura real mesmo antes de ser liberado; ele abre junto com o
-       fantasma, mesmo quando invade a borda da coluna de conteúdo. */
-    invite.classList.toggle('has-bubble-room', visible);
+    var ghostOn = desktopQuery.matches && margin >= width;
+    invite.style.visibility = ghostOn ? 'visible' : 'hidden';
+    invite.classList.toggle('has-bubble-room', ghostOn);
+    document.body.classList.toggle('gaspar-chip', !ghostOn);
   }
 
   if ('serviceWorker' in navigator) {
