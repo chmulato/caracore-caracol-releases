@@ -1,13 +1,13 @@
 /* Gasparzinho: convite fantasma da vitrine do Caracol Lab.
    Mesma pegada do convite do Gaspar na matriz (caracore-site, main.css),
    sem importar os 75 KB dela: faixa de z-index abaixo do .sf-header (120)
-   e do .sf-modal (300) e sem cartão-convite. O fantasma patrulha a margem
-   direita subindo e descendo em ciclo contínuo (16 s, só translateY para
-   ficar na GPU) com um flutuar curto por cima (3.5 s), opacidade 0.65 de
-   fantasma e tamanho que escala com o viewport. Nasce escondido: o JS
-   (.gasparzinho-widget.js) só libera o convite quando a margem direita tem
-   espaço — ou seja, aparece nas telas maiores — e libera o balão de diálogo
-   quando sobra largura ao lado do personagem, para nunca cobrir leitura. */
+   e do .sf-modal (300). O fantasma patrulha a margem direita subindo e
+   descendo em ciclo contínuo (16 s, só translateY para ficar na GPU) com um
+   flutuar curto por cima (3.5 s), opacidade 0.65 de fantasma e tamanho que
+   escala com o viewport. Nasce escondido: o JS (.gasparzinho-widget.js) só
+   libera o convite quando a margem direita tem espaço para o próprio
+   fantasma — ou seja, aparece nas telas maiores — e o cartão-convite abre
+   junto com ele, para o link nunca sumir sem o personagem. */
 
 .gasparzinho-invite {
     position: fixed;
@@ -67,8 +67,8 @@
 
 /* Cartão-convite: nasce invisível para o JS poder medir a largura antes de
    decidir se há espaço; aparece com a classe has-bubble-room, com a seta
-   apontando para o personagem. Nas resoluções maiores o JS libera o cartão
-   mesmo quando a margem direita é curta, para o link ficar visível. */
+   apontando para o personagem. O cartão abre junto com o fantasma — onde o
+   fantasma aparece, o link da Central aparece junto. */
 .gasparzinho-invite-bubble {
     position: absolute;
     right: calc(100% + 10px);
