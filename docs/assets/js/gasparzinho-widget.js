@@ -31,7 +31,7 @@
     var margin = document.documentElement.clientWidth - colRight();
     var width = invite.offsetWidth || 60;
     var visible = margin >= width + 12;
-    invite.style.visibility = visible ? '' : 'hidden';
+    invite.style.visibility = visible ? 'visible' : 'hidden';
     if (!bubble) return;
     /* O balão nasce invisível (visibility: hidden), então offsetWidth já
        mede a largura real mesmo antes de ele ser liberado. */

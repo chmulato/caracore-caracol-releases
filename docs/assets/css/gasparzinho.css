@@ -1,33 +1,29 @@
-/* Gasparzinho: convite fantasma discreto da vitrine do Caracol Lab.
+/* Gasparzinho: convite fantasma da vitrine do Caracol Lab.
    Mesma pegada do convite do Gaspar na matriz (caracore-site, main.css),
    sem importar os 75 KB dela: faixa de z-index abaixo do .sf-header (120)
-   e do .sf-modal (300), corte de breakpoints do Caracol (1024) em vez do
-   1279.98 da matriz e sem cartão-convite — abaixo de 1024 o fantasma
-   simplesmente não aparece. A flutuação vertical (3.5 s, só translateY para
-   ficar na GPU) vive aqui; o JS (.gasparzinho-widget.js) só esconde o convite
-   quando a coluna de conteúdo ocupa a margem direita e libera o balão de
-   diálogo quando sobra espaço ao lado do personagem, para nunca cobrir leitura. */
+   e do .sf-modal (300) e sem cartão-convite. O fantasma patrulha a margem
+   direita subindo e descendo em ciclo contínuo (16 s, só translateY para
+   ficar na GPU) com um flutuar curto por cima (3.5 s), opacidade 0.65 de
+   fantasma e tamanho que escala com o viewport. Nasce escondido: o JS
+   (.gasparzinho-widget.js) só libera o convite quando a margem direita tem
+   espaço — ou seja, aparece nas telas maiores — e libera o balão de diálogo
+   quando sobra largura ao lado do personagem, para nunca cobrir leitura. */
 
 .gasparzinho-invite {
     position: fixed;
     right: max(0.625rem, env(safe-area-inset-right));
     bottom: max(0.875rem, env(safe-area-inset-bottom));
     z-index: 105;
-    display: none;
-    width: 60px;
+    display: block;
+    visibility: hidden;
+    width: clamp(56px, 5vw, 92px);
     text-decoration: none;
-    transition: transform 160ms ease;
+    animation: gasparzinho-patrulha 16s ease-in-out infinite;
 }
 
-@media (min-width: 1024px) {
-    .gasparzinho-invite {
-        display: block;
-    }
-}
-
-.gasparzinho-invite:hover,
-.gasparzinho-invite:focus-visible {
-    transform: translateY(-3px);
+@keyframes gasparzinho-patrulha {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -35vh, 0); }
 }
 
 .gasparzinho-invite:focus-visible {
@@ -39,7 +35,7 @@
 .gasparzinho-invite-float {
     display: block;
     width: 100%;
-    opacity: 0.8;
+    opacity: 0.65;
     animation: gasparzinho-flutua 3.5s ease-in-out infinite;
     will-change: transform;
     transition: opacity 160ms ease;
@@ -47,7 +43,13 @@
 
 .gasparzinho-invite:hover .gasparzinho-invite-float,
 .gasparzinho-invite:focus-visible .gasparzinho-invite-float {
-    opacity: 0.85;
+    opacity: 0.9;
+}
+
+.gasparzinho-invite:hover,
+.gasparzinho-invite:focus-visible,
+.gasparzinho-invite:hover .gasparzinho-invite-float,
+.gasparzinho-invite:focus-visible .gasparzinho-invite-float {
     animation-play-state: paused;
 }
 
@@ -117,11 +119,15 @@
 }
 
 /* Sem hover, o personagem fica um pouco mais presente para o toque achar
-   e a flutuacao fica pausada para nao gastar animacao em tela de toque. */
+   e a patrulha e a flutuacao ficam pausadas para nao gastar animacao em
+   tela de toque. */
 @media (hover: none) {
+    .gasparzinho-invite,
     .gasparzinho-invite-float {
-        opacity: 0.85;
         animation-play-state: paused;
+    }
+    .gasparzinho-invite-float {
+        opacity: 0.75;
     }
 }
 
