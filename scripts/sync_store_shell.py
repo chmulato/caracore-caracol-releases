@@ -7,25 +7,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent / "docs"
 
-TAGLINE = (
-    "Quatro ferramentas da casa com acesso 100% gratuito para educação."
-)
-
-# Catálogo numerado da vitrine (01–10) + apresentação técnica (11)
-FOOTER_PAGES = [
-    (1, "index.html", "Início"),
-    (2, "produto.html", "Produto"),
-    (3, "servicos.html", "Serviços"),
-    (4, "galeria.html", "Galeria"),
-    (5, "wiki/index.html", "Wiki"),
-    (6, "download.html", "Como começar"),
-    (7, "imprensa.html", "Imprensa"),
-    (8, "faq.html", "FAQ"),
-    (9, "licenca-uso.html", "Licença"),
-    (10, "canal-feedback.html", "Contato"),
-    (11, "apresentacao-tecnica.html", "Apresentação"),
-]
-
 STORE_ITEMS = [
     ("index.html", "Início"),
     ("produto.html", "Produto"),
@@ -80,15 +61,6 @@ def link(href: str, label: str, current_href: str, indent: str, wrap_li: bool = 
     if wrap_li:
         return f"{indent}<li>{inner}</li>"
     return f"{indent}{inner}"
-
-
-def footer_link(num: int, href: str, label: str, current_href: str, indent: str) -> str:
-    cur = ' aria-current="page"' if href == current_href else ""
-    num_str = f"{num:02d}"
-    return (
-        f'{indent}<a href="{href}"{cur}>'
-        f'<span class="sf-footer-num" aria-hidden="true">{num_str}</span> {label}</a>'
-    )
 
 
 def wiki_mobile_items():
@@ -162,29 +134,18 @@ def wiki_header(current_href: str) -> str:
     )
 
 
-def store_footer(current_href: str) -> str:
-    links = [
-        footer_link(num, href, label, current_href, "                ")
-        for num, href, label in FOOTER_PAGES
-    ]
+def store_footer() -> str:
     return (
         '    <footer class="sf-footer">\n'
         '        <div class="sf-footer-inner">\n'
         '            <h2 class="sf-visually-hidden">Rodapé da escola</h2>\n'
         '            <p class="sf-footer-brand">Caracol Lab Escola e Aprendizado</p>\n'
         '            <p class="sf-footer-implementer">Cara Core Informática — escola e aprendizado em tecnologia</p>\n'
-        f'            <p class="sf-footer-tagline">{TAGLINE}</p>\n'
-        '            <nav class="sf-footer-links" aria-label="Mapa do site">\n'
-        + "\n".join(links)
-        + "\n            </nav>\n"
         '            <div class="sf-footer-leg">\n'
-        '                <p>&copy; 2026 Cara Core Informática · Caracol Lab Escola e Aprendizado</p>\n'
-        '                <p class="sf-footer-tagline">Espaço discreto de monetização: anúncios de Google AdSense / AdMob quando a vitrine está online; o conteúdo educacional tem fallback local e continua acessível offline.</p>\n'
-        '                <p class="sf-footer-contact">Contato: '
-        '<a href="mailto:suporte@caracore.com.br">suporte@caracore.com.br</a> · '
-        '<a href="canal-feedback.html">Canal de feedback</a></p>\n'
-        "            </div>\n"
-        "        </div>\n"
+        '                <p>&copy; 2026 Cara Core Informática · CNPJ 23.969.028/0001-37</p>\n'
+        '                <p class="sf-footer-contact"><a href="mailto:suporte@caracore.com.br">suporte@caracore.com.br</a></p>\n'
+        '            </div>\n'
+        '        </div>\n'
         "    </footer>"
     )
 
@@ -228,7 +189,7 @@ def sync_footers() -> None:
         if path.name not in STORE_CURRENT:
             continue
         text = path.read_text(encoding="utf-8")
-        new_footer = store_footer(STORE_CURRENT[path.name])
+        new_footer = store_footer()
         new_text, n = FOOTER_PATTERN.subn(new_footer, text, count=1)
         if n:
             path.write_text(new_text, encoding="utf-8")

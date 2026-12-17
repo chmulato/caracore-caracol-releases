@@ -8,12 +8,11 @@ Referência interna para manutenção da vitrine em docs/. Publicação: https:/
 - Quatro ferramentas da casa com acesso 100% gratuito para educação: Minerador 4.0, BioReator 4.0 / Reactur 4.0, Reino OIDC e Circuito Ferradura.
 - Lojas dedicadas: ete.caracore.com.br (Minerador), ru.caracore.com.br (BioReator), oidc.caracore.com.br (Reino), circuito.caracore.com.br (Circuito).
 
-## Mapa do site (rodapé 01–11)
-
-01 index · 02 produto · 03 servicos · 04 galeria · 05 wiki · 06 como-comecar · 07 imprensa · 08 faq · 09 licenca-uso · 10 canal-feedback · 11 apresentacao-tecnica
+## Mapa do site e rodapé
 
 Menu desktop (8): Início, Produto, Serviços, Galeria, Wiki, Como começar, Imprensa, Contato.
 Menu mobile: idem + FAQ + Licença (antes de Contato).
+Rodapé da loja (desde 16/12/2026, centralizado e enxuto): marca, linha institucional, © 2026 com CNPJ e e-mail de suporte; sem mapa numerado 01–11, sem tagline e sem parágrafo de monetização — o mapa de páginas vive no menu do cabeçalho. Gerador: scripts/sync_store_shell.py; espelho: docs/assets/inc/store-footer.html.
 
 ## Área produto (subnav)
 
