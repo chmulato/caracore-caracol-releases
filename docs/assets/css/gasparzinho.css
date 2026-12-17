@@ -197,6 +197,10 @@ body.gaspar-chip .gasparzinho-storelink {
     display: flex;
 }
 
+body.gaspar-hidechip .gasparzinho-storelink {
+    display: none;
+}
+
 .gasparzinho-storelink-icon {
     flex: 0 0 auto;
     display: block;

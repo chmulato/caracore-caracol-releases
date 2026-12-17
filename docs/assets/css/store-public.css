@@ -1581,10 +1581,11 @@ code {
 
 .cl-hero-media {
     position: relative;
+    overflow: visible;
 }
 
 .cl-hero-media > img:first-child {
-    border-radius: 14px;
+    border-radius: var(--sf-radius);
     border: 1px solid var(--sf-border);
     box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
 }

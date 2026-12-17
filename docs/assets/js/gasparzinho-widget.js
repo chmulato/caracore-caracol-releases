@@ -49,5 +49,19 @@
     resizeTimer = setTimeout(update, 200);
   });
 
+  /* O chip fixo não cobre a arte do herói: enquanto a mídia do herói ocupa o
+     viewport o chip sai de cena e volta quando a leitura passa dela. */
+  var heroMedia = document.querySelector('.cl-hero-media');
+  if (heroMedia) {
+    var updateChipCover = function() {
+      var r = heroMedia.getBoundingClientRect();
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      document.body.classList.toggle('gaspar-hidechip', r.bottom > 0 && r.top < vh);
+    };
+    window.addEventListener('scroll', updateChipCover, { passive: true });
+    window.addEventListener('resize', updateChipCover);
+    updateChipCover();
+  }
+
   update();
 })();
