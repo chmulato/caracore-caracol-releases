@@ -54,7 +54,7 @@ Breadcrumb da wiki: 3 níveis (Início › página intermediária › página at
 
 ## CSS principal
 
-docs/assets/css/store-public.css (--sf-gutter, sf-header, sf-footer, sf-product-nav, galeria); camada lúdica da home no fim do arquivo (.cl-card, .cl-card-head, .cl-badge, .cl-shot, .cl-stats, .cl-note, .cl-fine, .cl-snail), escopada a .store-landing, com --cl-accent por produto e prefers-reduced-motion.
+docs/assets/css/store-public.css (--sf-gutter, sf-header, sf-footer, sf-product-nav, galeria); camada lúdica da home no fim do arquivo (.cl-card, .cl-card-head, .cl-badge, .cl-shot, .cl-stats, .cl-note, .cl-fine, .cl-snail, .cl-carousel), escopada a .store-landing, com --cl-accent por produto e prefers-reduced-motion.
 
 ## Tom editorial
 
@@ -67,5 +67,5 @@ Menu item 06: «Como começar» (download.html). Tagline: Quatro ferramentas da 
 
 Hero: h1 «Aprenda tecnologia usando as ferramentas de verdade», lede com o convite para experimentar, chips (estudo pessoal gratuito, quatro ferramentas reais, offline no navegador, aprender jogando) e imagem 10_quatro_ferramentas.webp com o caracol decorativo (.cl-snail): selo contido em 84×84 px que transborda o cartão em 13 px à direita e 18 px acima (.cl-hero-media com overflow: visible, raio da imagem igual ao do cartão) sem estouro horizontal em 390 px nem 1100 px.
 #produtos: quatro cartões .cl-card (camada lúdica em store-public.css, escopada a .store-landing) com badge de versão, captura real do produto, números medidos em .cl-stats e nota de licença quando cabe (Circuito: R$ 5,00 por aluno matriculado/mês).
-Capturas dos cartões: minerador-simulador-terras-raras.webp (recorte sem chrome do navegador), bioreator-painel-community.webp (captura 1.1.1, legenda declara a release atual 1.1.2), reino-lady-oauth.webp e circuito-arte-curso.webp — todas reais, de repos próprios.
+Capturas dos cartões: minerador-simulador-terras-raras.webp (recorte sem chrome do navegador), bioreator-painel-community.webp (captura 1.1.1, legenda declara a release atual 1.1.2) e circuito-arte-curso.webp — todas reais, de repos próprios. O cartão do Reino é um carrossel dos 9 personagens (docs/assets/js/reino-personagens-carousel.js: botões, bolhas, setas do teclado e arrasto): os 18 arquivos personagem-*.webp (9 desktop 1536×1024 + 9 mobile 800×533, com srcset e lazy) entraram byte a byte de caracore-oidc apps/v2/site/docs/img/, idênticos à cópia publicada em caracore-oidc-releases docs/docs/img/; o reino-lady-oauth.webp antigo (mesmos bytes de personagem-lady-oauth-mobile.webp) saiu no mesmo lote.
 #pacote mantém os três cartões de materiais; #acesso-educacao virou «Como funciona o acesso» (estudo pessoal gratuito × instituições e escolas, com a ressalva F-1 do Circuito) e uma linha fina sobre códigos-fonte privados; CTA «Bora começar?».

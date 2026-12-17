@@ -1725,3 +1725,113 @@ code {
         transform: none;
     }
 }
+
+/* Carrossel dos nove personagens do Reino OIDC (camada lúdica, escopado à
+   home): trilho em translate de porcentagem, bolhas de posição e controles
+   de 34 px para o toque achar sem atrapalhar a leitura do cartão. */
+.cl-carousel-viewport {
+    overflow: hidden;
+    border-radius: 10px;
+    touch-action: pan-y;
+}
+
+.cl-carousel-track {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+    transition: transform 320ms ease;
+}
+
+.cl-carousel-slide {
+    flex: 0 0 100%;
+    min-width: 0;
+}
+
+.cl-carousel-slide figure {
+    margin: 0;
+}
+
+.cl-carousel-slide img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 1px solid var(--sf-border);
+    background: #0d1117;
+}
+
+.cl-carousel-cap {
+    margin-top: 0.45rem;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: #aab4c0;
+    text-align: center;
+}
+
+.cl-carousel-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 0.6rem;
+}
+
+.cl-carousel-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid var(--sf-border);
+    border-radius: 999px;
+    background: var(--sf-surface);
+    color: var(--cl-accent, var(--sf-accent));
+    cursor: pointer;
+}
+
+.cl-carousel-btn svg {
+    display: block;
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.cl-carousel-btn:focus-visible,
+.cl-carousel-dot:focus-visible {
+    outline: 2px solid var(--cl-accent, var(--sf-accent));
+    outline-offset: 2px;
+}
+
+.cl-carousel-dots {
+    list-style: none;
+    display: flex;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+}
+
+.cl-carousel-dot {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: var(--sf-border);
+    cursor: pointer;
+}
+
+.cl-carousel-dot[aria-current="true"] {
+    background: var(--cl-accent, var(--sf-accent));
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cl-carousel-track {
+        transition: none;
+    }
+}

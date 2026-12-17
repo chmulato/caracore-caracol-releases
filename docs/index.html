@@ -156,10 +156,85 @@
                         </div>
                         <h3>Reino OIDC</h3>
                         <p>Um reino para aprender identidade digital: OAuth 2.1 e OIDC viram Super Trunfo, flashcards e um caminho feliz de 8 passos, com glossário e pré-cache para o PWA funcionar offline.</p>
-                        <figure class="cl-shot-wrap">
-                            <img class="cl-shot" src="assets/img/reino-lady-oauth.webp" alt="Lady OAuth, personagem do Reino OIDC: guardiã do servidor de autorização, em arte roxa e ouro." width="800" height="533" loading="lazy">
-                            <figcaption class="cl-shot-cap">Arte canônica do reino: 9 personagens e 5 cartas da Aliança Federada.</figcaption>
-                        </figure>
+                        <div class="cl-carousel" aria-roledescription="carrossel" aria-label="Os nove personagens do Reino OIDC">
+                            <div class="cl-carousel-viewport">
+                                <ul class="cl-carousel-track">
+                                    <li class="cl-carousel-slide">
+                                        <figure>
+                                            <img src="assets/img/personagem-lady-oauth-mobile.webp" srcset="assets/img/personagem-lady-oauth-mobile.webp 800w, assets/img/personagem-lady-oauth.webp 1536w" sizes="(max-width: 767px) 88vw, 42vw" width="800" height="533" loading="lazy" decoding="async" alt="Lady OAuth, guardiã do servidor de autorização do Reino OIDC, em arte roxa e ouro com a chave real.">
+                                            <figcaption class="cl-carousel-cap">Lady OAuth · Authorization Server</figcaption>
+                                        </figure>
+                                    </li>
+                                    <li class="cl-carousel-slide">
+                                        <figure>
+                                            <img src="assets/img/personagem-lord-oidc-mobile.webp" srcset="assets/img/personagem-lord-oidc-mobile.webp 800w, assets/img/personagem-lord-oidc.webp 1536w" sizes="(max-width: 767px) 88vw, 42vw" width="800" height="533" loading="lazy" decoding="async" alt="Lord OIDC, mago da identidade do Reino OIDC, com o ID Token assinado.">
+                                            <figcaption class="cl-carousel-cap">Lord OIDC · autenticação e identidade</figcaption>
+                                        </figure>
+                                    </li>
+                                    <li class="cl-carousel-slide">
+                                        <figure>
+                                            <img src="assets/img/personagem-pixie-pkce-mobile.webp" srcset="assets/img/personagem-pixie-pkce-mobile.webp 800w, assets/img/personagem-pixie-pkce.webp 1536w" sizes="(max-width: 767px) 88vw, 42vw" width="800" height="533" loading="lazy" decoding="async" alt="Pixie PKCE protegendo o fluxo de código de autorização com code challenge e code verifier.">
+                                            <figcaption class="cl-carousel-cap">Pixie PKCE · proteção do fluxo</figcaption>
+                                        </figure>
+                                    </li>
+                                    <li class="cl-carousel-slide">
+                                        <figure>
+                                            <img src="assets/img/personagem-alex-client-mobile.webp" srcset="assets/img/personagem-alex-client-mobile.webp 800w, assets/img/personagem-alex-client.webp 1536w" sizes="(max-width: 767px) 88vw, 42vw" width="800" height="533" loading="lazy" decoding="async" alt="Alex Client, o mensageiro confiável do Reino OIDC, iniciando o fluxo e chamando as APIs.">
+                                            <figcaption class="cl-carousel-cap">Alex Client · client e relying party</figcaption>
+                                        </figure>
+                                    </li>
+                                    <li class="cl-carousel-slide">
+                                        <figure>
+                                            <img src="assets/img/personagem-ida-token-mobile.webp" srcset="assets/img/personagem-ida-token-mobile.webp 800w, assets/img/personagem-ida-token.webp 1536w" sizes="(max-width: 767px) 88vw, 42vw" width="800" height="533" loading="lazy" decoding="async" alt="IDA Token, a mensageira da verdade, carregando a identidade emitida.">
+                                            <figcaption class="cl-carousel-cap">IDA Token · identidade e token</figcaption>
+                                        </figure>
+                                    </li>
+                                    <li class="cl-carousel-slide">
+                                        <figure>
+                                            <img src="assets/img/personagem-rex-token-mobile.webp" srcset="assets/img/personagem-rex-token-mobile.webp 800w, assets/img/personagem-rex-token.webp 1536w" sizes="(max-width: 767px) 88vw, 42vw" width="800" height="533" loading="lazy" decoding="async" alt="Rex Token, o renovador do Reino OIDC, trocando credenciais por novos tokens.">
+                                            <figcaption class="cl-carousel-cap">Rex Token · renovação</figcaption>
+                                        </figure>
+                                    </li>
+                                    <li class="cl-carousel-slide">
+                                        <figure>
+                                            <img src="assets/img/personagem-ace-token-mobile.webp" srcset="assets/img/personagem-ace-token-mobile.webp 800w, assets/img/personagem-ace-token.webp 1536w" sizes="(max-width: 767px) 88vw, 42vw" width="800" height="533" loading="lazy" decoding="async" alt="Ace Token autorizando o acesso a APIs e recursos protegidos.">
+                                            <figcaption class="cl-carousel-cap">Ace Token · autorização de recurso</figcaption>
+                                        </figure>
+                                    </li>
+                                    <li class="cl-carousel-slide">
+                                        <figure>
+                                            <img src="assets/img/personagem-seraph-resource-mobile.webp" srcset="assets/img/personagem-seraph-resource-mobile.webp 800w, assets/img/personagem-seraph-resource.webp 1536w" sizes="(max-width: 767px) 88vw, 42vw" width="800" height="533" loading="lazy" decoding="async" alt="Seraph Resource, guardião das APIs do Reino OIDC, validando token e escopo.">
+                                            <figcaption class="cl-carousel-cap">Seraph Resource · proteção de APIs</figcaption>
+                                        </figure>
+                                    </li>
+                                    <li class="cl-carousel-slide">
+                                        <figure>
+                                            <img src="assets/img/personagem-devia-integradora-suprema-mobile.webp" srcset="assets/img/personagem-devia-integradora-suprema-mobile.webp 800w, assets/img/personagem-devia-integradora-suprema.webp 1536w" sizes="(max-width: 767px) 88vw, 42vw" width="800" height="533" loading="lazy" decoding="async" alt="Devia, integradora suprema, consolidando todos os conceitos do protocolo OIDC.">
+                                            <figcaption class="cl-carousel-cap">Devia · integração ponta a ponta</figcaption>
+                                        </figure>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="cl-carousel-controls">
+                                <button type="button" class="cl-carousel-btn" data-cl-step="-1" aria-label="Personagem anterior">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5.5 L8 12 L14.5 18.5"/></svg>
+                                </button>
+                                <ol class="cl-carousel-dots">
+                                    <li><button type="button" class="cl-carousel-dot" data-cl-index="0" aria-label="Lady OAuth" aria-current="true"></button></li>
+                                    <li><button type="button" class="cl-carousel-dot" data-cl-index="1" aria-label="Lord OIDC"></button></li>
+                                    <li><button type="button" class="cl-carousel-dot" data-cl-index="2" aria-label="Pixie PKCE"></button></li>
+                                    <li><button type="button" class="cl-carousel-dot" data-cl-index="3" aria-label="Alex Client"></button></li>
+                                    <li><button type="button" class="cl-carousel-dot" data-cl-index="4" aria-label="IDA Token"></button></li>
+                                    <li><button type="button" class="cl-carousel-dot" data-cl-index="5" aria-label="Rex Token"></button></li>
+                                    <li><button type="button" class="cl-carousel-dot" data-cl-index="6" aria-label="Ace Token"></button></li>
+                                    <li><button type="button" class="cl-carousel-dot" data-cl-index="7" aria-label="Seraph Resource"></button></li>
+                                    <li><button type="button" class="cl-carousel-dot" data-cl-index="8" aria-label="Devia"></button></li>
+                                </ol>
+                                <button type="button" class="cl-carousel-btn" data-cl-step="1" aria-label="Próximo personagem">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5.5 L16 12 L9.5 18.5"/></svg>
+                                </button>
+                            </div>
+                        </div>
                         <ul class="cl-stats">
                             <li><strong>14</strong><span>cartas no Super Trunfo</span></li>
                             <li><strong>4</strong><span>atributos</span></li>
@@ -300,5 +375,6 @@
         <span class="gasparzinho-storelink-body">Central de Downloads</span>
     </a>
     <script src="assets/js/gasparzinho-widget.js" defer></script>
+    <script src="assets/js/reino-personagens-carousel.js" defer></script>
 </body>
 </html>
