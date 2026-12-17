@@ -1565,3 +1565,159 @@ code {
         padding: 72px 0;
     }
 }
+
+/* Camada lúdica da home Caracol Lab (escopada a .store-landing) */
+.store-landing h1 {
+    font-size: clamp(2.3rem, 4.6vw, 3.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+}
+
+.store-landing .sf-lede {
+    font-size: 1.13rem;
+    line-height: 1.65;
+    color: #c9d1d9;
+}
+
+.cl-hero-media {
+    position: relative;
+}
+
+.cl-hero-media > img:first-child {
+    border-radius: 14px;
+    border: 1px solid var(--sf-border);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+}
+
+.cl-snail {
+    position: absolute;
+    right: -14px;
+    top: -18px;
+    width: 84px;
+    height: 84px;
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+.cl-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: 1.6rem 1.5rem 1.4rem;
+    border-top: 3px solid var(--cl-accent, var(--sf-accent));
+    overflow: hidden;
+    transition: transform 0.18s ease;
+}
+
+.cl-card:hover {
+    transform: translateY(-3px);
+}
+
+.cl-card--minerador { --cl-accent: #d4a012; --cl-accent-soft: #f5c674; }
+.cl-card--bioreator { --cl-accent: #7ee787; --cl-accent-soft: #7ee787; }
+.cl-card--reino { --cl-accent: #d4af37; --cl-accent-soft: #d4af37; }
+.cl-card--circuito { --cl-accent: #1a7a3c; --cl-accent-soft: #f4c430; }
+
+.cl-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+}
+
+.cl-badge {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--cl-accent-soft);
+    border: 1px solid var(--cl-accent);
+    border-radius: 999px;
+    padding: 0.22rem 0.7rem;
+    white-space: nowrap;
+}
+
+.cl-card h3 {
+    font-size: 1.45rem;
+    line-height: 1.2;
+}
+
+.cl-card > p {
+    color: #c9d1d9;
+}
+
+.cl-shot-wrap {
+    margin: 0;
+}
+
+.cl-shot {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 1px solid var(--sf-border);
+    background: #0d1117;
+}
+
+.cl-shot-cap {
+    margin-top: 0.45rem;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: #aab4c0;
+}
+
+.cl-stats {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem 0.9rem;
+}
+
+.cl-stats li {
+    border-left: 2px solid var(--cl-accent);
+    padding-left: 0.6rem;
+}
+
+.cl-stats strong {
+    display: block;
+    font-size: 1.35rem;
+    line-height: 1.15;
+    color: var(--cl-accent-soft);
+}
+
+.cl-stats span {
+    display: block;
+    font-size: 0.8rem;
+    color: #aab4c0;
+}
+
+.cl-note {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: #aab4c0;
+    border-left: 2px solid var(--cl-accent);
+    padding-left: 0.6rem;
+}
+
+.cl-fine {
+    margin: 1.2rem 0 0;
+    font-size: 0.85rem;
+    color: #aab4c0;
+}
+
+@media (min-width: 768px) {
+    .cl-stats {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cl-card,
+    .cl-card:hover {
+        transition: none;
+        transform: none;
+    }
+}
