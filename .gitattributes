@@ -1,0 +1,18 @@
+# O índice da casa é LF e o checkout é Windows (core.autocrlf=true sem este arquivo):
+# sem travas explícitas, uma mão com outra configuração pode commitar blob CRLF ou corromper binário.
+* text=auto eol=lf
+
+*.webp binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.pdf binary
+*.zip binary
+*.exe binary
+*.apk binary
