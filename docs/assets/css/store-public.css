@@ -1842,3 +1842,29 @@ code {
         transition: none;
     }
 }
+
+/* Alvos de toque do carrossel e do modal abaixo de 1200 px (WCAG 2.5.8):
+   setas viram 44 px, as bolhas ganham area sensivel de 44 px sem mudar o
+   desenho, e o botao Fechar do modal alcanca o piso. */
+@media (max-width: 1199px) {
+    .cl-carousel-btn {
+        width: 44px;
+        height: 44px;
+    }
+
+    .cl-carousel-dot {
+        position: relative;
+    }
+
+    .cl-carousel-dot::before {
+        content: "";
+        position: absolute;
+        inset: -17px;
+    }
+
+    .modal.sf-modal .sf-modal-close {
+        min-width: 44px;
+        min-height: 44px;
+        padding: 10px 16px;
+    }
+}

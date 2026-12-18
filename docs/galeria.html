@@ -85,96 +85,62 @@
             <p class="sf-lede">Material visual para aulas, apresentações e comunicação da escola.</p>
         </header>
 
-        <div class="sf-grid gallery-grid">
-            <div class="sf-gallery-item" role="button" tabindex="0" onclick="openModal('01_oidc_flow.png')" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); openModal('01_oidc_flow.png');}">
-                <div class="gallery-image">
-                    <img src="assets/img/01_oidc_flow.png" alt="Fluxo de autenticação OpenID Connect." width="960" height="540" loading="lazy">
-                </div>
-                <div class="sf-gallery-caption">
-                    <h3>Fluxo de autenticação</h3>
-                    <p>Login seguro entre utilizador, aplicação e servidor de identidade.</p>
-                </div>
+        <div class="cl-carousel" aria-roledescription="carrossel" aria-label="Figuras da galeria da escola">
+            <div class="cl-carousel-viewport">
+                <ul class="cl-carousel-track">
+                    <li class="cl-carousel-slide">
+                        <figure>
+                            <img src="assets/img/01_oidc_flow-mobile.webp" srcset="assets/img/01_oidc_flow-mobile.webp 800w, assets/img/01_oidc_flow.png 1672w" sizes="(max-width: 767px) 92vw, 85vw" width="800" height="450" loading="lazy" decoding="async" alt="Fluxo de autenticação OpenID Connect." role="button" tabindex="0" onclick="openModal('01_oidc_flow.png')" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); openModal('01_oidc_flow.png');}">
+                            <figcaption class="cl-carousel-cap">Fluxo de autenticação · Login seguro entre utilizador, aplicação e servidor de identidade.</figcaption>
+                        </figure>
+                    </li>
+                    <li class="cl-carousel-slide">
+                        <figure>
+                            <img src="assets/img/02_security_network-mobile.webp" srcset="assets/img/02_security_network-mobile.webp 800w, assets/img/02_security_network.webp 1672w" sizes="(max-width: 767px) 92vw, 85vw" width="800" height="450" loading="lazy" decoding="async" alt="Rede de segurança federada." role="button" tabindex="0" onclick="openModal('02_security_network.webp')" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); openModal('02_security_network.webp');}">
+                            <figcaption class="cl-carousel-cap">Rede de segurança federada · Aplicações web, mobile e API integradas com acesso centralizado.</figcaption>
+                        </figure>
+                    </li>
+                    <li class="cl-carousel-slide">
+                        <figure>
+                            <img src="assets/img/04_federacao_aula-mobile.webp" srcset="assets/img/04_federacao_aula-mobile.webp 800w, assets/img/04_federacao_aula.png 1672w" sizes="(max-width: 767px) 92vw, 85vw" width="800" height="450" loading="lazy" decoding="async" alt="Federação de identidade entre turmas e projetos em aula." role="button" tabindex="0" onclick="openModal('04_federacao_aula.png')" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); openModal('04_federacao_aula.png');}">
+                            <figcaption class="cl-carousel-cap">Identidade federada em aula · Exemplo didático em aula: identidade federada ligando turmas e projetos diferentes.</figcaption>
+                        </figure>
+                    </li>
+                    <li class="cl-carousel-slide">
+                        <figure>
+                            <img src="assets/img/05_speed_setup-mobile.webp" srcset="assets/img/05_speed_setup-mobile.webp 800w, assets/img/05_speed_setup.webp 1672w" sizes="(max-width: 767px) 92vw, 85vw" width="800" height="450" loading="lazy" decoding="async" alt="Rapidez de setup OIDC." role="button" tabindex="0" onclick="openModal('05_speed_setup.webp')" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); openModal('05_speed_setup.webp');}">
+                            <figcaption class="cl-carousel-cap">Rapidez de setup · Implantação ágil em comparação com processos manuais prolongados.</figcaption>
+                        </figure>
+                    </li>
+                    <li class="cl-carousel-slide">
+                        <figure>
+                            <img src="assets/img/07_workshop_learning-mobile.webp" srcset="assets/img/07_workshop_learning-mobile.webp 800w, assets/img/07_workshop_learning.webp 1672w" sizes="(max-width: 767px) 92vw, 85vw" width="800" height="450" loading="lazy" decoding="async" alt="Treinamento e workshop OIDC." role="button" tabindex="0" onclick="openModal('07_workshop_learning.webp')" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); openModal('07_workshop_learning.webp');}">
+                            <figcaption class="cl-carousel-cap">Treinamento e workshop · Capacitação em identidade, acesso e boas práticas em aula.</figcaption>
+                        </figure>
+                    </li>
+                    <li class="cl-carousel-slide">
+                        <figure>
+                            <img src="assets/img/10_quatro_ferramentas-mobile.webp" srcset="assets/img/10_quatro_ferramentas-mobile.webp 800w, assets/img/10_quatro_ferramentas.webp 1672w" sizes="(max-width: 767px) 92vw, 85vw" width="800" height="450" loading="lazy" decoding="async" alt="As quatro ferramentas da escola Caracol Lab." role="button" tabindex="0" onclick="openModal('10_quatro_ferramentas.webp')" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); openModal('10_quatro_ferramentas.webp');}">
+                            <figcaption class="cl-carousel-cap">As quatro ferramentas da escola · Reino OIDC, Circuito Ferradura, Minerador 4.0 e BioReator 4.0 / Reactur 4.0 — estudo pessoal gratuito.</figcaption>
+                        </figure>
+                    </li>
+                </ul>
             </div>
-            <div class="sf-gallery-item" role="button" tabindex="0" onclick="openModal('02_security_network.webp')" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); openModal('02_security_network.webp');}">
-                <div class="gallery-image">
-                    <img src="assets/img/02_security_network.webp" alt="Rede de segurança federada." width="960" height="540" loading="lazy">
-                </div>
-                <div class="sf-gallery-caption">
-                    <h3>Rede de segurança federada</h3>
-                    <p>Aplicações web, mobile e API integradas com acesso centralizado.</p>
-                </div>
-            </div>
-            <div class="sf-gallery-item" role="button" tabindex="0" onclick="openModal('03_cloud_deployment.webp')" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); openModal('03_cloud_deployment.webp');}">
-                <div class="gallery-image">
-                    <img src="assets/img/03_cloud_deployment.webp" alt="Infraestrutura cloud com OIDC." width="960" height="540" loading="lazy">
-                </div>
-                <div class="sf-gallery-caption">
-                    <h3>Infraestrutura em nuvem</h3>
-                    <p>Implantação organizada com controlo de acesso distribuído.</p>
-                </div>
-            </div>
-            <div class="sf-gallery-item" role="button" tabindex="0" onclick="openModal('04_federacao_aula.png')" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); openModal('04_federacao_aula.png');}">
-                <div class="gallery-image">
-                    <img src="assets/img/04_federacao_aula.png" alt="Federação de identidade entre turmas e projetos em aula." width="960" height="540" loading="lazy">
-                </div>
-                <div class="sf-gallery-caption">
-                    <h3>Identidade federada em aula</h3>
-                    <p>Exemplo didático em aula: identidade federada ligando turmas e projetos diferentes.</p>
-                </div>
-            </div>
-            <div class="sf-gallery-item" role="button" tabindex="0" onclick="openModal('05_speed_setup.webp')" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); openModal('05_speed_setup.webp');}">
-                <div class="gallery-image">
-                    <img src="assets/img/05_speed_setup.webp" alt="Rapidez de setup OIDC." width="960" height="540" loading="lazy">
-                </div>
-                <div class="sf-gallery-caption">
-                    <h3>Rapidez de setup</h3>
-                    <p>Implantação ágil em comparação com processos manuais prolongados.</p>
-                </div>
-            </div>
-            <div class="sf-gallery-item" role="button" tabindex="0" onclick="openModal('06_enterprise_integration.webp')" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); openModal('06_enterprise_integration.webp');}">
-                <div class="gallery-image">
-                    <img src="assets/img/06_enterprise_integration.webp" alt="Integração de sistemas com login único." width="960" height="540" loading="lazy">
-                </div>
-                <div class="sf-gallery-caption">
-                    <h3>Integração de sistemas</h3>
-                    <p>Exemplos didáticos de integração entre aplicações e serviços com login único.</p>
-                </div>
-            </div>
-            <div class="sf-gallery-item" role="button" tabindex="0" onclick="openModal('07_workshop_learning.webp')" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); openModal('07_workshop_learning.webp');}">
-                <div class="gallery-image">
-                    <img src="assets/img/07_workshop_learning.webp" alt="Treinamento e workshop OIDC." width="960" height="540" loading="lazy">
-                </div>
-                <div class="sf-gallery-caption">
-                    <h3>Treinamento e workshop</h3>
-                    <p>Capacitação em identidade, acesso e boas práticas em aula.</p>
-                </div>
-            </div>
-            <div class="sf-gallery-item" role="button" tabindex="0" onclick="openModal('08_community.webp')" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); openModal('08_community.webp');}">
-                <div class="gallery-image">
-                    <img src="assets/img/08_community.webp" alt="Colaboração técnica e desenvolvimento." width="960" height="540" loading="lazy">
-                </div>
-                <div class="sf-gallery-caption">
-                    <h3>Colaboração técnica</h3>
-                    <p>Equipes de desenvolvimento, ferramentas e conhecimento partilhado.</p>
-                </div>
-            </div>
-            <div class="sf-gallery-item" role="button" tabindex="0" onclick="openModal('09_docker_deployment.webp')" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); openModal('09_docker_deployment.webp');}">
-                <div class="gallery-image">
-                    <img src="assets/img/09_docker_deployment.webp" alt="Deploy com Docker e containers." width="960" height="540" loading="lazy">
-                </div>
-                <div class="sf-gallery-caption">
-                    <h3>Implantação padronizada</h3>
-                    <p>Ambiente recriável com processo de entrega simplificado.</p>
-                </div>
-            </div>
-            <div class="sf-gallery-item" role="button" tabindex="0" onclick="openModal('10_quatro_ferramentas.webp')" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); openModal('10_quatro_ferramentas.webp');}">
-                <div class="gallery-image">
-                    <img src="assets/img/10_quatro_ferramentas.webp" alt="As quatro ferramentas da escola Caracol Lab." width="960" height="540" loading="lazy">
-                </div>
-                <div class="sf-gallery-caption">
-                    <h3>As quatro ferramentas da escola</h3>
-                    <p>Reino OIDC, Circuito Ferradura, Minerador 4.0 e BioReator 4.0 / Reactur 4.0 — estudo pessoal gratuito.</p>
-                </div>
+            <div class="cl-carousel-controls">
+                <button type="button" class="cl-carousel-btn" data-cl-step="-1" aria-label="Figura anterior">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5.5 L8 12 L14.5 18.5"/></svg>
+                </button>
+                <ol class="cl-carousel-dots">
+                                    <li><button type="button" class="cl-carousel-dot" data-cl-index="0" aria-label="Fluxo de autenticação" aria-current="true"></button></li>
+                                    <li><button type="button" class="cl-carousel-dot" data-cl-index="1" aria-label="Rede de segurança federada"></button></li>
+                                    <li><button type="button" class="cl-carousel-dot" data-cl-index="2" aria-label="Identidade federada em aula"></button></li>
+                                    <li><button type="button" class="cl-carousel-dot" data-cl-index="3" aria-label="Rapidez de setup"></button></li>
+                                    <li><button type="button" class="cl-carousel-dot" data-cl-index="4" aria-label="Treinamento e workshop"></button></li>
+                                    <li><button type="button" class="cl-carousel-dot" data-cl-index="5" aria-label="As quatro ferramentas da escola"></button></li>
+                </ol>
+                <button type="button" class="cl-carousel-btn" data-cl-step="1" aria-label="Próxima figura">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5.5 L16 12 L9.5 18.5"/></svg>
+                </button>
             </div>
         </div>
 
@@ -211,6 +177,7 @@
         </div>
     </footer>
 
+    <script src="assets/js/reino-personagens-carousel.js" defer></script>
     <script>
         function openModal(imageName) {
             var modal = document.getElementById("imageModal");
