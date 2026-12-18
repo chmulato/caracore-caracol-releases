@@ -1663,6 +1663,13 @@ code {
     background: #0d1117;
 }
 
+.cl-card--circuito .cl-shot {
+    box-sizing: border-box;
+    padding: 8px;
+    background: var(--sf-surface);
+    border-radius: 12px;
+}
+
 .cl-shot-cap {
     margin-top: 0.45rem;
     font-size: 0.82rem;
