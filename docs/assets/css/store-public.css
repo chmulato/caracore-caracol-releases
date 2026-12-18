@@ -29,8 +29,8 @@
     /* Cores dos ícones de negócio dos produtos (cartões #produtos e hub da wiki).
        Minerador dourado e BioReator verde seguem as identidades declaradas nos
        cartões («preto e dourado», «verde cintilante»); Reino roxo e Circuito ciano
-       completam a série com contraste sobre --sf-elevated e sem repetir o azul do
-       --sf-accent. */
+       completam a série dos ícones sobre --sf-elevated; o cartão .cl-card--circuito
+       usa as cores do curso (verde e amarelo), sem repetir o azul do --sf-accent. */
     --sf-icon-minerador: #d29922;
     --sf-icon-bioreator: #3fb950;
     --sf-icon-reino: #a371f7;
