@@ -1868,3 +1868,67 @@ code {
         padding: 10px 16px;
     }
 }
+
+/* Compromisso com o futuro (home): composição horizontal discreta — três
+   momentos com filete, sem cartões nem animação; paleta neutra dos tokens --sf. */
+.hc-moments {
+    display: grid;
+    grid-template-columns: 1fr;
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+}
+
+.hc-moment {
+    padding: 20px 28px;
+    border-top: 1px solid var(--sf-border);
+    text-align: center;
+}
+
+.hc-periodo {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--sf-muted);
+}
+
+.hc-titulo {
+    margin: 0 0 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--sf-text);
+}
+
+.hc-texto {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--sf-muted);
+}
+
+.hc-nota {
+    max-width: 560px;
+    margin: 28px auto 0;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    text-align: center;
+    color: var(--sf-muted);
+}
+
+@media (min-width: 700px) {
+    .hc-moments {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .hc-moment {
+        border-top: 0;
+        border-left: 1px solid var(--sf-border);
+    }
+
+    .hc-moment:first-child {
+        border-left: 0;
+    }
+}
