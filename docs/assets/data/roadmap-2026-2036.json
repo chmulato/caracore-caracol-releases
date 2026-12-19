@@ -1,0 +1,234 @@
+{
+  "schema": "caracol-lab-roadmap/v1",
+  "titulo": "Roadmap do Caracol Lab · 2026–2036",
+  "subtitulo": "Dez anos de sustentação para as quatro ferramentas da escola",
+  "horizonte": {
+    "inicio": 2026,
+    "fim": 2036,
+    "nota": "O horizonte de dez anos é compromisso de sustentação, não cronograma de lançamentos: data escrita como planejada ou como meta não é promessa de entrega. Só conta como publicado o que está na loja do produto, e o que a turma já aprendeu ou gravou continua funcionando nas versões seguintes."
+  },
+  "principios": [
+    {
+      "titulo": "Nenhuma turma abandonada",
+      "descricao": "Cada frente mantém a versão publicada hoje recebendo correções e uma rota de estudo documentada durante todo o horizonte."
+    },
+    {
+      "titulo": "Evolução aditiva",
+      "descricao": "Conteúdo novo soma ao que existe: quem já estudou não perde progresso, e o que funciona hoje continua funcionando amanhã."
+    },
+    {
+      "titulo": "Estudo sem nuvem obrigatória",
+      "descricao": "Os PWA da escola rodam no equipamento de quem estuda; a conexão acelera e sincroniza, não libera o acesso."
+    },
+    {
+      "titulo": "Linguagem honesta",
+      "descricao": "Marco futuro é planejamento publicado como tal; nada aqui promete data que ainda não esteja na loja do produto."
+    }
+  ],
+  "fases": [
+    {
+      "id": "fase-2026-2028",
+      "rotulo": "2026–2028",
+      "titulo": "Consolidar o que já está publicado",
+      "resumo": "As quatro frentes mantêm as versões publicadas em 2026 e ampliam o uso em sala e em casa.",
+      "frentes": [
+        {
+          "produto": "Circuito Ferradura",
+          "estadoAtual": "Curso 2.0.24 · PWA · uso pessoal gratuito e licença institucional por aluno matriculado",
+          "marcos": [
+            {
+              "periodo": "2026–2027",
+              "titulo": "Turmas institucionais na região",
+              "descricao": "Planejado para 2027: ampliar a licença institucional por aluno matriculado com o mesmo roteiro de seis fases já publicado."
+            },
+            {
+              "periodo": "2028",
+              "titulo": "Novas edições de sala",
+              "descricao": "Planejado para 2028: edições do curso com atividades renovadas, mantendo as seis fases, as 18 seções e o quiz de aprovação."
+            }
+          ]
+        },
+        {
+          "produto": "Reino OIDC",
+          "estadoAtual": "v2.0.2-free · PWA · nove personagens, caminho feliz de 8 passos e glossário",
+          "marcos": [
+            {
+              "periodo": "2026–2027",
+              "titulo": "Glossário e personagens em dia",
+              "descricao": "Manter o PWA publicado acompanhando as especificações vigentes de OAuth 2.1 e OIDC, sem quebrar o roteiro dos nove personagens."
+            },
+            {
+              "periodo": "2028",
+              "titulo": "Trilha do Reino da Identidade Federada",
+              "descricao": "Planejado para 2028: nova trilha de estudo dentro do Reino da Identidade Federada, somada à trilha atual e ao Super Trunfo."
+            }
+          ]
+        },
+        {
+          "produto": "Minerador 4.0",
+          "estadoAtual": "v1.2.3 na loja · simulador de separação de terras raras com 20 elementos e 10 estágios",
+          "marcos": [
+            {
+              "periodo": "2026–2027",
+              "titulo": "Relatório de viabilidade mais claro",
+              "descricao": "Manter o simulador publicado e, planejado para 2027, refinar o relatório de viabilidade com os cinco perfis de carga já existentes."
+            },
+            {
+              "periodo": "2028",
+              "titulo": "Mais elementos e estágios",
+              "descricao": "Planejado para 2028: ampliar elementos e estágios da cascata conforme a ciência avança, mantendo o funcionamento no navegador sem instalar nada."
+            }
+          ]
+        },
+        {
+          "produto": "BioReator 4.0 / Reactur 4.0",
+          "estadoAtual": "Release 1.1.2 · Community · PWA offline e casca web Reactur 4.0",
+          "marcos": [
+            {
+              "periodo": "2026–2027",
+              "titulo": "Simulação de batelada mantida",
+              "descricao": "Manter a release Community publicada com os cinco microrganismos, os 12 controles de batelada e a telemetria a cada 0,05 h já em operação."
+            },
+            {
+              "periodo": "2028",
+              "titulo": "Novos cenários de cultivo",
+              "descricao": "Planejado para 2028: novos cenários de cultivo e gráficos na casca web Reactur 4.0, sem remover o que a turma já usa."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fase-2029-2032",
+      "rotulo": "2029–2032",
+      "titulo": "Ampliar com o que a casa aprendeu",
+      "resumo": "Cada frente cresce a partir da base publicada, com evolução aditiva e nenhuma turma recomeçando do zero.",
+      "frentes": [
+        {
+          "produto": "Circuito Ferradura",
+          "estadoAtual": "Base publicada consolidada na fase anterior",
+          "marcos": [
+            {
+              "periodo": "2029–2030",
+              "titulo": "Novos circuitos pedagógicos",
+              "descricao": "Planejado para 2029–2030: novos percursos de lógica e programação sobre a mesma mecânica de corrida de bicicleta, mantendo o uso pessoal gratuito."
+            },
+            {
+              "periodo": "2031–2032",
+              "titulo": "Materiais para mais escolas",
+              "descricao": "Planejado para 2031–2032: materiais didáticos complementares para escolas da rede pública, dentro da licença institucional por aluno."
+            }
+          ]
+        },
+        {
+          "produto": "Reino OIDC",
+          "estadoAtual": "Base publicada consolidada na fase anterior",
+          "marcos": [
+            {
+              "periodo": "2029–2030",
+              "titulo": "Rotas para sala de ensino médio",
+              "descricao": "Planejado para 2029–2030: rotas de identidade digital adaptadas ao ensino médio, somadas ao caminho feliz já publicado."
+            },
+            {
+              "periodo": "2031–2032",
+              "titulo": "Federações novas no reino",
+              "descricao": "Planejado para 2031–2032: mapear federações de identidade que surgirem no período como novos personagens e cartas do Super Trunfo."
+            }
+          ]
+        },
+        {
+          "produto": "Minerador 4.0",
+          "estadoAtual": "Base publicada consolidada na fase anterior",
+          "marcos": [
+            {
+              "periodo": "2029–2030",
+              "titulo": "Economia do refino mais realista",
+              "descricao": "Planejado para 2029–2030: aproximar o relatório de viabilidade dos custos reais de separação e refino de terras raras."
+            },
+            {
+              "periodo": "2031–2032",
+              "titulo": "Perfis de carga vindos da indústria",
+              "descricao": "Planejado para 2031–2032: novos perfis de carga de feedstock doados por quem opera a separação, mantendo o simulador no navegador."
+            }
+          ]
+        },
+        {
+          "produto": "BioReator 4.0 / Reactur 4.0",
+          "estadoAtual": "Base publicada consolidada na fase anterior",
+          "marcos": [
+            {
+              "periodo": "2029–2030",
+              "titulo": "Telemetria e relatórios de cultivo",
+              "descricao": "Planejado para 2029–2030: relatórios de batelada imprimíveis a partir da telemetria já registrada, sem mudar o painel Community."
+            },
+            {
+              "periodo": "2031–2032",
+              "titulo": "Novos microrganismos e cepas",
+              "descricao": "Planejado para 2031–2032: acrescentar microrganismos e curvas de crescimento novas à simulação, preservando os cinco já publicados."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fase-2033-2036",
+      "rotulo": "2033–2036",
+      "titulo": "Sustentar o horizonte de dez anos",
+      "resumo": "Manutenção de longo prazo até 2036: correções, evolução aditiva e a história de estudo de cada turma intacta.",
+      "frentes": [
+        {
+          "produto": "Circuito Ferradura",
+          "estadoAtual": "Base publicada consolidada nas fases anteriores",
+          "marcos": [
+            {
+              "periodo": "2033–2036",
+              "titulo": "Curso de referência na região",
+              "descricao": "Manter o circuito de seis fases como material de referência em Palotina e região, com revisões periódicas do roteiro pedagógico."
+            }
+          ]
+        },
+        {
+          "produto": "Reino OIDC",
+          "estadoAtual": "Base publicada consolidada nas fases anteriores",
+          "marcos": [
+            {
+              "periodo": "2033–2036",
+              "titulo": "Reino permanente de identidade",
+              "descricao": "Manter o Reino da Identidade Federada publicado como referência gratuita de estudo de identidade digital, atualizando o glossário conforme as especificações evoluem."
+            }
+          ]
+        },
+        {
+          "produto": "Minerador 4.0",
+          "estadoAtual": "Base publicada consolidada nas fases anteriores",
+          "marcos": [
+            {
+              "periodo": "2033–2036",
+              "titulo": "Laboratório estável de terras raras",
+              "descricao": "Manter o simulador publicado como laboratório estável de mineração e refino, com os elementos e estágios já validados em sala."
+            }
+          ]
+        },
+        {
+          "produto": "BioReator 4.0 / Reactur 4.0",
+          "estadoAtual": "Base publicada consolidada nas fases anteriores",
+          "marcos": [
+            {
+              "periodo": "2033–2036",
+              "titulo": "Reator de estudo permanente",
+              "descricao": "Manter a simulação de batelada e a casca web Reactur 4.0 publicadas como material estável de estudo, com correções e nada de quebra de histórico."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "fonte": {
+    "loja": "https://download.caracore.com.br/",
+    "lojaMinerador": "https://ete.caracore.com.br/",
+    "lojaReino": "https://oidc.caracore.com.br/",
+    "lojaCircuito": "https://circuito.caracore.com.br/",
+    "lojaBioReator": "https://ru.caracore.com.br/",
+    "nota": "Versões e datas de publicação vivem nas lojas dos produtos; este arquivo guarda apenas o horizonte e os marcos planejados."
+  }
+}

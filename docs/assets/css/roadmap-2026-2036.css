@@ -1,0 +1,92 @@
+/* Roadmap 2026–2036 do Caracol Lab — componente isolado de DOM.
+   Reaproveita com critério a linguagem visual do evolution-status.css da casa
+   (esmeralda + cinza espacial, tags e listas com seta, rodapé escuro), mas em
+   classes próprias com prefixo rm- para não colidir com o carrossel do Reino
+   nem com as regras de outro painel. Sem carrossel: trilho é grade responsiva. */
+.rm-root {
+  --rm-emerald-50: #ecfdf5;
+  --rm-emerald-100: #d1fae5;
+  --rm-emerald-500: #10b981;
+  --rm-emerald-600: #059669;
+  --rm-emerald-700: #047857;
+  --rm-space-800: #1e293b;
+  --rm-space-700: #334155;
+  --rm-space-600: #475569;
+  --rm-space-500: #64748b;
+  --rm-space-400: #94a3b8;
+  --rm-white: #f8fafc;
+  --rm-shadow: 0 4px 6px -1px rgba(5, 150, 105, 0.08), 0 2px 4px -2px rgba(5, 150, 105, 0.06);
+  --rm-radius: 8px;
+  --rm-radius-sm: 6px;
+}
+.rm-head { max-width: 720px; }
+.rm-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--rm-emerald-600); font-weight: 600; font-size: 0.75rem;
+  letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 10px;
+}
+.rm-eyebrow::before { content: ''; width: 8px; height: 8px; background: var(--rm-emerald-500); border-radius: 50%; }
+.rm-title { margin: 0 0 8px; font-size: 1.6rem; line-height: 1.25; color: var(--rm-space-800); }
+.rm-subtitle { margin: 0 0 14px; font-size: 1rem; color: var(--rm-space-600); }
+.rm-nota { margin: 0 0 26px; font-size: 0.875rem; line-height: 1.6; color: var(--rm-space-500); max-width: 720px; }
+.rm-principios {
+  display: grid; grid-template-columns: 1fr; gap: 10px;
+  margin: 0 0 30px; padding: 0; list-style: none;
+}
+.rm-principios li {
+  background: var(--rm-emerald-50); border: 1px solid var(--rm-emerald-100);
+  border-radius: var(--rm-radius-sm); padding: 10px 14px; font-size: 0.8125rem;
+  line-height: 1.55; color: var(--rm-space-700);
+}
+.rm-principios strong { display: block; color: var(--rm-emerald-700); margin-bottom: 2px; }
+.rm-phases { display: grid; grid-template-columns: 1fr; gap: 18px; }
+.rm-phase {
+  display: flex; flex-direction: column;
+  background: #fff; border: 1px solid #e2e8f0; border-radius: var(--rm-radius);
+  box-shadow: var(--rm-shadow); overflow: hidden;
+}
+.rm-phase-head { padding: 18px 20px 14px; border-bottom: 1px solid #e2e8f0; }
+.rm-phase-rotulo {
+  display: inline-block; margin: 0 0 8px; padding: 3px 10px;
+  background: rgba(16, 185, 129, 0.15); color: var(--rm-emerald-600);
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; border-radius: 4px;
+}
+.rm-phase-titulo { margin: 0 0 6px; font-size: 1.05rem; color: var(--rm-space-800); }
+.rm-phase-resumo { margin: 0; font-size: 0.8125rem; line-height: 1.55; color: var(--rm-space-500); }
+.rm-frentes { margin: 0; padding: 6px 20px 16px; list-style: none; }
+.rm-frente { padding: 12px 0; border-bottom: 1px dashed #e2e8f0; }
+.rm-frente:last-child { border-bottom: 0; }
+.rm-frente-nome { margin: 0 0 2px; font-size: 0.9375rem; font-weight: 600; color: var(--rm-space-800); }
+.rm-frente-estado {
+  display: inline-block; margin: 0 0 8px; padding: 2px 8px;
+  background: rgba(16, 185, 129, 0.15); color: var(--rm-emerald-500);
+  font-size: 0.7rem; border-radius: 4px;
+}
+.rm-marcos { margin: 0; padding-left: 0; list-style: none; }
+.rm-marcos li { position: relative; padding-left: 1rem; margin-bottom: 8px; font-size: 0.8125rem; line-height: 1.55; color: var(--rm-space-600); }
+.rm-marcos li::before { content: '→'; position: absolute; left: 0; color: var(--rm-emerald-600); font-weight: 600; }
+.rm-marco-periodo {
+  display: inline-block; margin-right: 6px; padding: 1px 7px;
+  background: var(--rm-space-800); color: var(--rm-white);
+  font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.03em; border-radius: 4px;
+}
+.rm-marco-titulo { font-weight: 600; color: var(--rm-space-700); }
+.rm-fallback { font-size: 0.875rem; color: var(--rm-space-500); }
+.rm-footer {
+  margin-top: 26px; padding: 18px 22px;
+  background: linear-gradient(180deg, var(--rm-space-800) 0%, #0f172a 100%);
+  border-radius: var(--rm-radius); color: var(--rm-space-400);
+  font-size: 0.8125rem; line-height: 1.6;
+}
+.rm-footer a { color: var(--rm-emerald-500); text-decoration: none; }
+.rm-footer a:hover { text-decoration: underline; }
+@media (min-width: 700px) {
+  .rm-principios { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 992px) {
+  .rm-phases { grid-template-columns: repeat(3, 1fr); align-items: start; }
+  .rm-title { font-size: 1.9rem; }
+}
+@media print {
+  .rm-root { display: none; }
+}
