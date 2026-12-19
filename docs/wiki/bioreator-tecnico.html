@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BioReator 4.0 — modelo e exemplo 1.1.1 | Wiki da escola</title>
-  <meta name="description" content="Modelo, parâmetros, método numérico, critérios de término e trajetória de referência do BioReator 4.0 Community 1.1.1.">
+  <title>BioReator 4.0 — modelo e exemplo 1.1.2 | Wiki da escola</title>
+  <meta name="description" content="Modelo, parâmetros, método numérico, critérios de término e trajetória de referência do BioReator 4.0 Community 1.1.2.">
   <link href="../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="../assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
   <link rel="stylesheet" href="assets/css/wiki.css">
@@ -14,8 +14,8 @@
   <link rel="stylesheet" href="assets/css/bioreator-wiki.css">
   <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
     <!-- Meta tags Open Graph -->
-    <meta property="og:title" content="BioReator 4.0 — modelo e exemplo 1.1.1 | Wiki da escola">
-    <meta property="og:description" content="Modelo, parâmetros, método numérico, critérios de término e trajetória de referência do BioReator 4.0 Community 1.1.1.">
+    <meta property="og:title" content="BioReator 4.0 — modelo e exemplo 1.1.2 | Wiki da escola">
+    <meta property="og:description" content="Modelo, parâmetros, método numérico, critérios de término e trajetória de referência do BioReator 4.0 Community 1.1.2.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://caracol.caracore.com.br/wiki/bioreator-tecnico.html">
     <meta property="og:image" content="https://caracol.caracore.com.br/assets/img/og-wiki-1200x630.png">
@@ -23,8 +23,8 @@
     <meta property="og:image:height" content="630">
     <meta property="og:site_name" content="Caracol Lab Escola e Aprendizado">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="BioReator 4.0 — modelo e exemplo 1.1.1 | Wiki da escola">
-    <meta name="twitter:description" content="Modelo, parâmetros, método numérico, critérios de término e trajetória de referência do BioReator 4.0 Community 1.1.1.">
+    <meta name="twitter:title" content="BioReator 4.0 — modelo e exemplo 1.1.2 | Wiki da escola">
+    <meta name="twitter:description" content="Modelo, parâmetros, método numérico, critérios de término e trajetória de referência do BioReator 4.0 Community 1.1.2.">
     <meta name="twitter:image" content="https://caracol.caracore.com.br/assets/img/og-wiki-1200x630.png">
   <link rel="canonical" href="https://caracol.caracore.com.br/wiki/bioreator-tecnico.html">
   <script type="application/ld+json">
@@ -32,9 +32,9 @@
       "@context": "https://schema.org",
       "@type": "WebPage",
       "@id": "https://caracol.caracore.com.br/wiki/bioreator-tecnico.html#webpage",
-      "name": "BioReator 4.0 — modelo e exemplo 1.1.1",
+      "name": "BioReator 4.0 — modelo e exemplo 1.1.2",
       "url": "https://caracol.caracore.com.br/wiki/bioreator-tecnico.html",
-      "description": "Modelo, parâmetros, método numérico, critérios de término e trajetória de referência do BioReator 4.0 Community 1.1.1.",
+      "description": "Modelo, parâmetros, método numérico, critérios de término e trajetória de referência do BioReator 4.0 Community 1.1.2.",
       "inLanguage": "pt-BR",
       "isPartOf": {
         "@type": "WebSite",
@@ -88,12 +88,12 @@
   <div class="wiki-container">
     <div class="wiki-content wiki-home">
       <div class="wiki-header">
-        <h1><i class="bi bi-moisture"></i> BioReator 4.0 — modelo e exemplo 1.1.1</h1>
-        <p class="wiki-lede">Esta página documenta primeiro a Community 1.1.1 publicada e preserva abaixo, claramente identificados, os cálculos históricos da 1.0.0. Os resultados são simulações didáticas: não são medições de planta nem procedimentos de produção.</p>
+        <h1><i class="bi bi-moisture"></i> BioReator 4.0 — modelo e exemplo 1.1.2</h1>
+        <p class="wiki-lede">Esta página documenta primeiro a Community 1.1.2 publicada e preserva abaixo, claramente identificados, os cálculos históricos da 1.0.0. Os resultados são simulações didáticas: não são medições de planta nem procedimentos de produção.</p>
       </div>
 
       <section class="panel bio-callout" id="modelo-1-1-1">
-        <h2>Versão atual: Community 1.1.1</h2>
+        <h2>Versão atual: Community 1.1.2</h2>
         <p>A carga de referência usa tanque nominal de 100 L, 75 L de volume líquido, 1 vvm, 400 rpm, X₀ = 0,03 g/L, S₀ = 10 g/L, 28 °C e pH 6,8. O kLa calculado pelo pacote é 131,0455 h⁻¹.</p>
         <p>O modelo multiplica Monod por fatores configurados de oxigênio, temperatura, pH e fase lag; a biomassa viável também sofre decaimento:</p>
         <p class="formula">μ = μmax · S/(Ks + S) · DO/(KO + DO) · fT(T) · fPH(pH)<sup>1,25</sup> · [1 − exp(−t/8 h)]</p>
