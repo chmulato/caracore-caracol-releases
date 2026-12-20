@@ -25,6 +25,17 @@
       "descricao": "Marco futuro é planejamento publicado como tal; nada aqui promete data que ainda não esteja na loja do produto."
     }
   ],
+  "materiais": [
+    {
+      "id": "material-rebeldia",
+      "titulo": "A Rebeldia da Mecatrônica",
+      "classe": "Material da escola, não ferramenta",
+      "estadoAtual": "Romance instrutivo publicado · leitura online e PDF gratuitos · aplicativo de estudo em piloto",
+      "compromisso": "O volume, o PDF e o aplicativo de estudo ficam publicados enquanto a escola existir: o que uma turma leu ou marcou não sai do ar quando uma ferramenta muda. Material não entra na contagem das quatro frentes.",
+      "casa": "https://eng.caracore.com.br/",
+      "ficha": "https://caracol.caracore.com.br/wiki/projeto-rebeldia.html"
+    }
+  ],
   "fases": [
     {
       "id": "fase-2026-2028",
