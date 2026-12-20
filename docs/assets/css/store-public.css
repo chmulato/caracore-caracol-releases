@@ -30,11 +30,14 @@
        Minerador dourado e BioReator verde seguem as identidades declaradas nos
        cartões («preto e dourado», «verde cintilante»); Reino roxo e Circuito ciano
        completam a série dos ícones sobre --sf-elevated; o cartão .cl-card--circuito
-       usa as cores do curso (verde e amarelo), sem repetir o azul do --sf-accent. */
+       usa as cores do curso (verde e amarelo), sem repetir o azul do --sf-accent.
+       O livro da escola não é produto: herde a cor da própria vitrine do livro
+       (caracore-book docs/index.html: --primary #d95d14), não uma cor nova. */
     --sf-icon-minerador: #d29922;
     --sf-icon-bioreator: #3fb950;
     --sf-icon-reino: #a371f7;
     --sf-icon-circuito: #39c5cf;
+    --sf-icon-rebeldia: #d95d14;
 }
 
 *,
@@ -1210,6 +1213,11 @@ table.sf-table .sf-num {
 .sf-prod-icon--circuito {
     --sf-icon-fg: var(--sf-icon-circuito);
     --sf-icon-bg: rgba(57, 197, 207, 0.13);
+}
+
+.sf-prod-icon--rebeldia {
+    --sf-icon-fg: var(--sf-icon-rebeldia);
+    --sf-icon-bg: rgba(217, 93, 20, 0.13);
 }
 
 @media (prefers-reduced-motion: no-preference) {
