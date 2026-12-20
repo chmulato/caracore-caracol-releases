@@ -170,7 +170,7 @@ def sync_headers() -> None:
         new_header = store_header(STORE_CURRENT[path.name])
         new_text, n = HEADER_PATTERN.subn(new_header, text, count=1)
         if n:
-            path.write_text(new_text, encoding="utf-8")
+            path.write_text(new_text, encoding="utf-8", newline="\n")
             print("header", path.name)
 
     for path in (ROOT / "wiki").glob("*.html"):
@@ -180,7 +180,7 @@ def sync_headers() -> None:
         new_header = wiki_header(WIKI_CURRENT[path.name])
         new_text, n = HEADER_PATTERN.subn(new_header, text, count=1)
         if n:
-            path.write_text(new_text, encoding="utf-8")
+            path.write_text(new_text, encoding="utf-8", newline="\n")
             print("header wiki", path.name)
 
 
@@ -192,7 +192,7 @@ def sync_footers() -> None:
         new_footer = store_footer()
         new_text, n = FOOTER_PATTERN.subn(new_footer, text, count=1)
         if n:
-            path.write_text(new_text, encoding="utf-8")
+            path.write_text(new_text, encoding="utf-8", newline="\n")
             print("footer", path.name)
 
     for path in (ROOT / "wiki").glob("*.html"):
@@ -202,7 +202,7 @@ def sync_footers() -> None:
         new_footer = wiki_footer()
         new_text, n = FOOTER_PATTERN.subn(new_footer, text, count=1)
         if n:
-            path.write_text(new_text, encoding="utf-8")
+            path.write_text(new_text, encoding="utf-8", newline="\n")
             print("footer wiki", path.name)
 
 
