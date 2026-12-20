@@ -31,8 +31,9 @@
        cartões («preto e dourado», «verde cintilante»); Reino roxo e Circuito ciano
        completam a série dos ícones sobre --sf-elevated; o cartão .cl-card--circuito
        usa as cores do curso (verde e amarelo), sem repetir o azul do --sf-accent.
-       O livro da escola não é produto: herde a cor da própria vitrine do livro
-       (caracore-book docs/index.html: --primary #d95d14), não uma cor nova. */
+       O livro da escola entrou como quinto produto em 20/12/2026 por decisão do dono:
+       herda a cor da própria vitrine do livro (caracore-book docs/index.html:
+       --primary #d95d14), sem cor nova inventada para ele. */
     --sf-icon-minerador: #d29922;
     --sf-icon-bioreator: #3fb950;
     --sf-icon-reino: #a371f7;
@@ -1630,6 +1631,7 @@ code {
 .cl-card--bioreator { --cl-accent: #7ee787; --cl-accent-soft: #7ee787; }
 .cl-card--reino { --cl-accent: #d4af37; --cl-accent-soft: #d4af37; }
 .cl-card--circuito { --cl-accent: #1a7a3c; --cl-accent-soft: #f4c430; }
+.cl-card--rebeldia { --cl-accent: #d95d14; --cl-accent-soft: #f0873c; }
 
 .cl-card-head {
     display: flex;
@@ -1676,6 +1678,14 @@ code {
     padding: 8px;
     background: var(--sf-surface);
     border-radius: 12px;
+}
+
+/* O quinto produto entrou sem arte raster: o emblema e SVG inline no mesmo painel. */
+.cl-card--rebeldia .cl-shot {
+    box-sizing: border-box;
+    padding: 26px;
+    background: var(--sf-surface);
+    color: var(--cl-accent);
 }
 
 .cl-shot-cap {
@@ -1852,12 +1862,18 @@ code {
 }
 
 /* Alvos de toque do carrossel e do modal abaixo de 1200 px (WCAG 2.5.8):
-   setas viram 44 px, as bolhas ganham area sensivel de 44 px sem mudar o
-   desenho, e o botao Fechar do modal alcanca o piso. */
+   setas viram 44 px, as bolhas ganham caixa sensivel de 24 px encostada uma na
+   outra sem sobrepor, e o botao Fechar do modal alcance o piso. A caixa de 44 px
+   era matematicamente impossivel com cinco a nove bolhas em fila de 16 px:
+   medido por clique real, o centro da bolha 1 caia na area da bolha 2. */
 @media (max-width: 1199px) {
     .cl-carousel-btn {
         width: 44px;
         height: 44px;
+    }
+
+    .cl-carousel-dots {
+        gap: 14px;
     }
 
     .cl-carousel-dot {
@@ -1867,13 +1883,117 @@ code {
     .cl-carousel-dot::before {
         content: "";
         position: absolute;
-        inset: -17px;
+        inset: -7px;
     }
 
     .modal.sf-modal .sf-modal-close {
         min-width: 44px;
         min-height: 44px;
         padding: 10px 16px;
+    }
+}
+
+/* Carrossel de navegação do herói (home): cinco pastilhas clicáveis, uma por
+   vez, cada uma levando à loja do próprio produto. O nome e a frase do produto
+   são texto real, não pixels gravados na arte, para que leitor de tela, busca e
+   quem traduz enxerguem. As cores repetem as dos cartões correspondentes. */
+.cl-hero-carousel .cl-carousel-slide {
+    display: flex;
+    align-items: stretch;
+}
+
+/* O trilho tem cinco slides lado a lado, então a largura mínima do conteúdo
+   subia pela coluna do grid e estourava a página em ~1.350 px. Os tres
+   min-width: 0 cortam essa propagação: quem corta é o viewport. */
+.sf-hero-grid > .cl-hero-media,
+.cl-hero-carousel,
+.cl-hero-carousel .cl-carousel-viewport,
+.cl-hero-carousel .cl-carousel-track {
+    min-width: 0;
+}
+
+.cl-hero-carousel .cl-hero-tile {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--sf-border);
+    border-left: 3px solid var(--cl-accent, var(--sf-accent));
+    border-radius: var(--sf-radius);
+    background: var(--sf-surface);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    text-decoration: none;
+    transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.cl-hero-carousel .cl-hero-tile:hover {
+    transform: translateY(-2px);
+    border-color: var(--cl-accent, var(--sf-accent));
+}
+
+.cl-hero-carousel .cl-hero-tile:focus-visible {
+    outline: 2px solid var(--cl-accent, var(--sf-accent));
+    outline-offset: 3px;
+}
+
+/* .sf-media impoe proporcao 16/10 com corte: aqui a pastilha e vertical e
+   inteira, entao a caixa segue a proporcao nativa do arquivo, sem recorte. */
+.cl-hero-carousel .cl-carousel-slide img {
+    width: auto;
+    height: clamp(142px, 19vw, 186px);
+    aspect-ratio: auto;
+    object-fit: contain;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+}
+
+.cl-hero-tile-txt {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    min-width: 0;
+}
+
+.cl-hero-tile-name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: var(--sf-text);
+}
+
+.cl-hero-tile-note {
+    font-size: 0.88rem;
+    line-height: 1.45;
+    color: var(--sf-muted);
+}
+
+.cl-hero-tile-go {
+    margin-top: 2px;
+    padding: 3px 10px;
+    border: 1px solid var(--cl-accent, var(--sf-accent));
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--cl-accent, var(--sf-accent));
+}
+
+.cl-hero-tile--reino { --cl-accent: #a371f7; }
+.cl-hero-tile--circuito { --cl-accent: #39c5cf; }
+.cl-hero-tile--minerador { --cl-accent: #d4a012; }
+.cl-hero-tile--bioreator { --cl-accent: #7ee787; }
+.cl-hero-tile--rebeldia { --cl-accent: #f0873c; }
+
+@media (prefers-reduced-motion: reduce) {
+    .cl-hero-carousel .cl-hero-tile,
+    .cl-hero-carousel .cl-hero-tile:hover {
+        transition: none;
+        transform: none;
     }
 }
 
