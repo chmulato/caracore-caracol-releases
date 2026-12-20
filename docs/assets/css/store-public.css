@@ -1661,6 +1661,30 @@ code {
     color: #c9d1d9;
 }
 
+/* Pé dos cinco cartões: até hoje era o único caminho publicado para a loja de
+   cada produto e a área tocável media 19 px de altura. Viram alvos com contorno
+   próprio, no piso de 24 px do desktop; abaixo de 1199 px o bloco de toque dos
+   carrosseis sobe cada um para 44 px. */
+.cl-card .sf-card-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.cl-card .sf-card-foot .sf-text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 0 10px;
+    border: 1px solid var(--sf-border);
+    border-radius: 999px;
+}
+
+.cl-card .sf-card-foot .sf-text-link:focus-visible {
+    outline: 2px solid var(--sf-accent);
+    outline-offset: 2px;
+}
+
 .cl-shot-wrap {
     margin: 0;
 }
@@ -1861,7 +1885,7 @@ code {
     }
 }
 
-/* Alvos de toque do carrossel e do modal abaixo de 1200 px (WCAG 2.5.8):
+/* Alvos de toque do carrossel, do modal e dos cartoes abaixo de 1200 px (WCAG 2.5.8):
    setas viram 44 px, as bolhas ganham caixa sensivel de 24 px encostada uma na
    outra sem sobrepor, e o botao Fechar do modal alcance o piso. A caixa de 44 px
    era matematicamente impossivel com cinco a nove bolhas em fila de 16 px:
@@ -1884,6 +1908,11 @@ code {
         content: "";
         position: absolute;
         inset: -7px;
+    }
+
+    .cl-card .sf-card-foot .sf-text-link {
+        min-height: 44px;
+        padding: 0 14px;
     }
 
     .modal.sf-modal .sf-modal-close {
@@ -1923,6 +1952,10 @@ code {
     border-left: 3px solid var(--cl-accent, var(--sf-accent));
     border-radius: var(--sf-radius);
     background: var(--sf-surface);
+    /* Sem cor propria a ancora herdaria o azul padrao do navegador; hoje os tres
+       textos pintam a propria cor, mas o azul ficaria a mostra no primeiro item
+       novo que entrar sem cor declarada. */
+    color: var(--sf-text);
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
     text-decoration: none;
     transition: transform 0.18s ease, border-color 0.18s ease;

@@ -24,13 +24,13 @@ download.html — como começar (acesso para educação pelo canal da escola).
 ## Galeria (galeria.html)
 
 10 imagens em docs/assets/img/; legendas no recorte educacional da escola (sem menções a governo, SSO corporativo ou produtos aposentados).
-Oito das dez são cópias WebP otimizadas (02, 03, 05, 06, 07, 08, 09 e 10; mesmas dimensões 1672×941, qualidade 82, ~1,2 MB no total contra ~14,2 MB dos PNG); galeria e imprensa apontam para os WebP; desde 20/12/2026 o hero da home nao usa mais o painel, virou carrossel de pastilhas. Dos dez PNG, oito seguem com os bytes originais desde a entrada (02, 03, 04, 05, 06, 07, 08 e 09); 01_oidc_flow.png foi alterado em 1236337 e 10_quatro_ferramentas.png regenerado no lote acf9a7f/9a6a93a (544.646 B, 1672×941, sem a frase legada).
+Oito das dez são cópias WebP otimizadas (02, 03, 05, 06, 07, 08, 09 e 10; mesmas dimensões 1672×941, qualidade 82, ~1,2 MB no total contra ~14,2 MB dos PNG); a galeria aponta para os WebP (a imprensa mostra 01, 02, 04 e 05); desde 20/12/2026 o hero da home nao usa mais o painel, virou carrossel de pastilhas. Dos dez PNG, oito seguem com os bytes originais desde a entrada (02, 03, 04, 05, 06, 07, 08 e 09); 01_oidc_flow.png foi alterado em 1236337 e 10_quatro_ferramentas.png regenerado no lote acf9a7f/9a6a93a (544.646 B, 1672×941, sem a frase legada).
 
-Temas: 01 fluxo OIDC · 02 rede federada · 03 cloud · 04 federação em aula · 05 rapidez setup · 06 integração · 07 workshop · 08 colaboração técnica · 09 Docker · 10 as quatro ferramentas.
+Temas: 01 fluxo OIDC · 02 rede federada · 03 cloud · 04 federação em aula · 05 rapidez setup · 06 integração · 07 workshop · 08 colaboração técnica · 09 Docker · 10 os cinco produtos.
 
 ## Wiki
 
-docs/wiki/index.html — índice das quatro ferramentas com lojas dedicadas e rotas de wiki local; a wiki pertence integralmente a caracol.caracore.com.br/wiki/.
+docs/wiki/index.html — índice dos cinco produtos com lojas dedicadas e rotas de wiki local; a wiki pertence integralmente a caracol.caracore.com.br/wiki/.
 docs/wiki/projeto-minerador.html · projeto-bioreator.html · projeto-reino.html · projeto-python.html (Circuito Ferradura)
 docs/wiki/bioreator-tecnico.html — apresentação técnica do BioReator 4.0 / Reactur 4.0.
 docs/wiki/circuito/ — roteiro-pedagogico.html, faq.html, entregas.html.
@@ -58,19 +58,20 @@ docs/assets/css/store-public.css (--sf-gutter, sf-header, sf-footer, sf-product-
 
 ## Tom editorial
 
-Escola e aprendizado — linguagem acessível, foco em educação e nas quatro ferramentas.
+Escola e aprendizado — linguagem acessível, foco em educação e nos cinco produtos.
 Detalhes técnicos (protocolos, arquitetura, stack) ficam em apresentacao-tecnica.html e wiki.
 Evitar jargão (OIDC, PKCE, Docker, baseline) nas páginas comerciais: index, produto, servicos, download, faq.
-Menu item 06: «Como começar» (download.html). Tagline: Quatro ferramentas da casa com estudo pessoal gratuito.
+Menu item 06: «Como começar» (download.html). Tagline: chips do herói — «Estudo pessoal gratuito», «Cinco produtos reais», «Offline no navegador», «Aprender jogando».
 
 ## index.html
 
 Hero: h1 «Aprenda tecnologia usando as ferramentas de verdade», lede com o convite para experimentar, chips (estudo pessoal gratuito, cinco produtos reais, offline no navegador, aprender jogando) e, no lugar do painel único, um carrossel de navegação (.cl-hero-carousel, 5 slides x 5 bolhas) em que cada pastilha é um link para a loja do próprio produto: Reino OIDC -> oidc, Circuito Ferradura -> circuito, Minerador 4.0 -> ete, BioReator 4.0 -> ru, A Rebeldia da Mecatrônica -> eng (.caracore.com.br). O nome e a frase do produto são texto real, não pixels gravados na arte. O caracol decorativo (.cl-snail) segue: selo contido em 84×84 px que transborda o cartão em 13 px à direita e 18 px acima (.cl-hero-media com overflow: visible) sem estouro horizontal em 390, 768 nem 1280 px. O trilho usa o mesmo mecanismo do carrossel do Reino (translate de porcentagem), então o script foi generalizado para montar um monte por carrossel na página e marcar de inert os slides fora da vista (o herói tem link em cada slide; aria-hidden sozinho deixaria o foco caindo no escuro).
 #produtos: cinco cartões .cl-card (camada lúdica em store-public.css, escopada a .store-landing) com badge de versão, captura real do produto, números medidos em .cl-stats e nota de licença quando cabe (Circuito: R$ 5,00 por aluno matriculado/mês).
 Pastilhas do herói (20/12/2026): pastilha-reino.webp 7.174 B 2aaa0849b875, pastilha-circuito.webp 7.762 B ea8d72daf668, pastilha-minerador.webp 8.070 B ef058be62c69, pastilha-bioreator.webp 5.486 B b1f50fd42f3a, pastilha-rebeldia.webp 5.114 B 0cfa9db157d0 — todas 358×456 com cantos arredondados em canal alfa, qualidade 82, método 6. As quatro primeiras são o recorte pixel a pixel das pastilhas já publicadas de 10_quatro_ferramentas.webp, com a faixa do rótulo gravado pintada na cor do corpo; a quinta é o glifo laranja do livro, gerado em bancada e encaixado no vo do glifo do BioReator. Nada de fonte externa.
+Painel da galeria renomeado (20/12/2026): 10_quatro_ferramentas[-mobile].webp viraram 10_cinco_produtos[-mobile].webp por git mv, com bytes e digestos identicos (37.634 B 854c69b2b043 e 16.138 B 5babcae001b8) porque a arte ja era o painel de cinco; unica consumidora e a galeria (5 referencias em docs/galeria.html). No mesmo lote o pe dos cinco cartoes virou alvo de toque (24 px no desktop, 44 px abaixo de 1200 px, sem os pontos separadores), a ancora do heroi passou a declarar a propria cor, e o subtitulo do roadmap JSON passou a dizer cinco produtos.
 Capturas dos cartões: minerador-simulador-terras-raras.webp (recorte sem chrome do navegador), bioreator-painel-community.webp (captura 1.1.1, legenda declara a release atual 1.1.2) e circuito-arte-curso.webp — todas reais, de repos próprios. O cartão do Reino é um carrossel dos 9 personagens (docs/assets/js/reino-personagens-carousel.js: botões, bolhas, setas do teclado e arrasto): os 18 arquivos personagem-*.webp (9 desktop 1536×1024 + 9 mobile 800×533, com srcset e lazy) entraram byte a byte de caracore-oidc apps/v2/site/docs/img/, idênticos à cópia publicada em caracore-oidc-releases docs/docs/img/; o reino-lady-oauth.webp antigo (mesmos bytes de personagem-lady-oauth-mobile.webp) saiu no mesmo lote.
 Publicação do carrossel em 17/12/2026: push em fast-forward 9a6a93a..6e9af94 (leva também 4e762ad, o alinhamento da rodada anterior), Pages built em 38.344 ms no 6e9af94; servido==blob com cache-buster ?v=6e9af94 em 5/5 (index 31.179 B, css 34.777 B, js 2.403 B, lady-oauth 151.296 B, devia-mobile 86.242 B), 18/18 imagens 200 e a URL antiga do duplicado 404. O remoto antigo caracore-area51-releases só encaminha para chmulato/caracore-caracol-releases.
-#pacote mantém os três cartões de materiais; #acesso-educacao virou «Como funciona o acesso» (estudo pessoal gratuito × instituições e escolas, com a ressalva F-1 do Circuito) e uma linha fina sobre códigos-fonte privados; CTA «Bora começar?».
+#pacote mantém os quatro cartões de materiais; #acesso-educacao virou «Como funciona o acesso» (estudo pessoal gratuito × instituições e escolas, com a ressalva F-1 do Circuito) e uma linha fina sobre códigos-fonte privados; CTA «Bora começar?».
 
 ## Padrão PWA — Caracol Lab (registrado em 19/12/2026, preparação para pwa-mecatronica/)
 
