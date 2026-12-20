@@ -1,4 +1,4 @@
-# caracore-caracol-releases — Caracol Lab Escola e Aprendizado
+# caracore-caracol-releases — Caracol Lab Ensino e Aprendizagem
 
 **Objetivo:** vitrine pública e documentação da escola Caracol Lab e dos seus cinco produtos: Minerador 4.0, BioReator 4.0 / Reactur 4.0, Reino OIDC, Circuito Ferradura e A Rebeldia da Mecatrônica.
 
