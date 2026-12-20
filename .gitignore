@@ -12,3 +12,9 @@ Thumbs.db
 *.local
 .env
 .env.*
+
+# Saida de medicao do smoke da loja: regeneravel a cada corrida, lida por 0
+# scripts do repo e por 0 paginas. Medido em 20/12/2026: smoke.json 25.388 B
+# com 12 chaves pagina@viewport. O Pages da vitrine tem fonte master:/docs,
+# entao a raiz nao e servida -- mas indice nao e lugar de congelado de corrida.
+/smoke.json
