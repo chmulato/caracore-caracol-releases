@@ -1,4 +1,4 @@
-# Memória da vitrine — Caracol Lab Ensino e Aprendizagem (caracore-caracol-releases)
+# Memória da vitrine — Caracol Lab - Ensino e Aprendizagem (caracore-caracol-releases)
 
 Referência interna para manutenção da vitrine em docs/. Publicação: https://caracol.caracore.com.br/
 
