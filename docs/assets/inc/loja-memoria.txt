@@ -41,15 +41,15 @@ Assets do wiki: docs/wiki/assets/css/wiki.css (acento --caracol-accent), wiki-in
 
 ## Sincronização
 
-scripts/sync_store_shell.py — cabeçalho e rodapé em todas as páginas docs/*.html e docs/wiki/*.html.
-Fragmentos: docs/assets/inc/store-nav.html, store-footer.html; docs/wiki/assets/inc/wiki-nav.html, wiki-footer.html.
+scripts/sync_store_shell.py — cabeçalho e rodapé nas 10 páginas de docs/*.html listadas em STORE_CURRENT e em docs/wiki/index.html (WIKI_CURRENT), medido no script em 22/12/2026. As 5 fichas de projeto e as 3 páginas de wiki/circuito/ usam outra casca (navbar wiki-nav) e não passam pelo script.
+Fragmentos: docs/assets/inc/store-nav.html, store-footer.html; docs/wiki/assets/inc/wiki-nav.html, wiki-footer.html — espelhos de leitura humana, não entrada do build: o script embute o markup nas funções store_header, store_footer, wiki_header e wiki_footer, e nenhuma página ou script aponta para esses quatro caminhos (medido em 22/12/2026; o portão grafa "referencias quebradas: 0"). Ficam bloqueados no robots.txt e fora do sitemap, e por isso permanecem no repo.
 
 ## SEO público
 
-docs/sitemap.xml — 19 URLs canônicas (10 da vitrine + 9 da wiki), lastmod 2026-12-16.
+docs/sitemap.xml — 20 URLs canônicas (10 da vitrine + 10 da wiki), contadas no arquivo em 22/12/2026; lastmod 2026-12-22 nas 6 páginas de wiki tocadas neste lote e 2026-12-20 nas outras 14.
 docs/robots.txt — Allow /, Disallow /assets/inc/ e /wiki/assets/inc/ (fragmentos), Sitemap apontando para o arquivo acima.
-Metadados: vitrine com canonical + OG + twitter em todas as 10 páginas; wiki com canonical + OG + twitter nas 9 páginas.
-JSON-LD (schema.org, WebPage com isPartOf WebSite e publisher Cara Core Informática) nas 10 páginas da vitrine e nas 9 páginas da wiki (hub e projetos).
+Metadados: vitrine com canonical + OG + twitter em todas as 10 páginas; wiki com canonical + OG + twitter nas 10 páginas. O portão conta 20 páginas varridas com canonical, og:title, og:description, twitter:title e lang presentes.
+JSON-LD (schema.org, WebPage com isPartOf WebSite e publisher Cara Core Informática) nas 10 páginas da vitrine e nas 10 da wiki (hub, fichas, técnico e circuito). As 5 fichas de projeto carregam version, datePublished e dateModified desde 22/12/2026: a versão oficial do produto que a própria ficha declara, a data da primeira entrada do arquivo no repositório e a data da revisão; as demais páginas seguem sem esses três campos.
 Breadcrumb da wiki: 3 níveis (Início › página intermediária › página atual) em projeto-bioreator.html desde 16/12/2026 (B-1 e A-7 fechados).
 
 ## CSS principal

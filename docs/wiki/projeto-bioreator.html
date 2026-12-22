@@ -36,6 +36,9 @@
       "url": "https://caracol.caracore.com.br/wiki/projeto-bioreator.html",
       "description": "BioReator 4.0 Community 1.1.2: simulador desktop para aprendizado, cenários e análise didática de bioprocessos.",
       "inLanguage": "pt-BR",
+      "version": "1.1.2",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-22",
       "isPartOf": {
         "@type": "WebSite",
         "@id": "https://caracol.caracore.com.br/#website",
@@ -161,8 +164,8 @@
           </section>
 
           <section class="mt-4" aria-labelledby="visao-interface">
-            <h2 class="h5" id="visao-interface">A interface da Community 1.1.2</h2>
-            <p>A aplicação roda localmente no Windows. O painel reúne condições da carga e variáveis calculadas; os gráficos acompanham a trajetória simulada e marcam o motivo do término.</p>
+            <h2 class="h5" id="visao-interface">A interface da Community</h2>
+            <p>A aplicação roda localmente no Windows. O painel reúne condições da carga e variáveis calculadas; os gráficos acompanham a trajetória simulada e marcam o motivo do término. As duas capturas abaixo são do pacote Windows da <strong>Community 1.1.1</strong>: ainda não há captura nova da 1.1.2, que é um patch sem funcionalidade nova no cálculo e mantém a mesma cinética da 1.1.1.</p>
             <div class="row g-3">
               <div class="col-md-6">
                 <figure class="mb-0">
@@ -173,7 +176,7 @@
               <div class="col-md-6">
                 <figure class="mb-0">
                   <img class="img-fluid rounded border" src="assets/img/bioreator-community-1.1.1-final.png" width="1382" height="736" loading="lazy" decoding="async" alt="Captura real do BioReator 4.0 Community 1.1.1 ao final da batelada, com os gráficos e o aviso «Substrato esgotado.»">
-                  <figcaption class="small text-muted mt-2">Batelada de referência concluída por esgotamento do substrato.</figcaption>
+                  <figcaption class="small text-muted mt-2">Batelada de referência da 1.1.1 concluída por esgotamento do substrato.</figcaption>
                 </figure>
               </div>
             </div>
@@ -194,6 +197,9 @@
             <h2 class="h5" id="pacote">Community 1.1.2 para Windows</h2>
             <p>O pacote inclui Java 25 e não possui assinatura digital. Veja os formatos disponíveis na <a href="https://github.com/chmulato/caracore-ru-releases/releases/tag/bioreator-1.1.2" target="_blank" rel="noopener">release oficial</a>. Requisitos, tamanhos e hashes estão na <a href="https://ru.caracore.com.br/download.html#arquivos" target="_blank" rel="noopener">página de download</a>.</p>
           </section>
+
+          <h2 class="h5"><i class="bi bi-calculator"></i> De onde vêm os números desta ficha</h2>
+          <p>Contados no material publicado em 22/12/2026, e não de memória: a <strong>Community 1.1.2</strong> está publicada desde 17/12/2026 com <strong>3 ativos</strong> na release oficial — o ZIP para Windows x64, o instalador MSI e o <code>SHA256SUMS.txt</code> —, e a loja do BioReator repete os mesmos textos de plataforma: <strong>Java 25</strong> incluído no pacote e tanque de <strong>50 L a 10.000 L</strong>. As evidências visuais do conjunto, entre esta ficha e a página técnica, são <strong>3 arquivos da 1.1.1</strong>: as capturas <code>bioreator-community-1.1.1-painel.png</code> e <code>bioreator-community-1.1.1-final.png</code> e a curva <code>comparacao-curva-bioreator-1.1.1.svg</code>, que fecha o lote de referência em <strong>122,55 h</strong> por <code>SUBSTRATE_DEPLETED</code>, com kLa estimado de <strong>131,0455 h⁻¹</strong>. O CSV didático é o <code>exemplo-bioreator-community-1.1.1.csv</code>: a coluna <code>application_version</code> do arquivo servido grafa <strong>1.1.1</strong>, e o caminho homólogo da 1.1.2 devolve <strong>404</strong>, então não há exemplo regravado da release atual.</p>
 
           <div class="wiki-actions mt-4">
             <a href="bioreator-tecnico.html" class="btn-wiki">
