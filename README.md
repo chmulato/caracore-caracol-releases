@@ -36,9 +36,9 @@ A vitrine **não** distribui pacote por download público avulso — explica a e
 ## Manutenção
 
 ```bash
-python scripts/sync_store_shell.py   # cabeçalho e rodapé em docs/*.html e docs/wiki/*.html
+python scripts/sync_store_shell.py   # cabeçalho e rodapé: as 10 páginas de docs/*.html e docs/wiki/index.html
 ```
 
-Fragmentos modelo: `docs/assets/inc/store-nav.html`, `docs/assets/inc/store-footer.html`, `docs/wiki/assets/inc/wiki-nav.html`, `docs/wiki/assets/inc/wiki-footer.html`.
+Fragmentos modelo que restam: `docs/assets/inc/store-nav.html` e `docs/assets/inc/store-footer.html`. Os dois espelhos do wiki (`docs/wiki/assets/inc/wiki-nav.html` e `docs/wiki/assets/inc/wiki-footer.html`) saíram do repositório em 22/12/2026: nenhuma página, script, service worker ou manifest os carregava — o markup vive nas funções `wiki_header` e `wiki_footer` do gerador — e eles seguiem bloqueados no `robots.txt` e fora do `sitemap.xml`. A pasta `docs/wiki/assets/inc/` ficou vazia e também saiu.
 
 **Contato:** suporte@caracore.com.br
